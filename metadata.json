@@ -1,0 +1,6 @@
+{
+  "name": "AI Creator Academy",
+  "description": "Learn AI. Create Anything. Build Your Future. Practical AI tutorials, visual creation workflows, prompt engineering training, curated tools, and business skills for beginners and professionals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

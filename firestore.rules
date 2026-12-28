@@ -1,0 +1,292 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all access by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Shared Security Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 3
+        && email.size() <= 254
+        && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email == 'princearthurisrael@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidLessonList(list) {
+      return list is list
+        && list.size() <= 200
+        && (list.size() == 0 || list[0] is string);
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'hasAccess',
+          'completedLessons',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'hasAccess',
+          'completedLessons',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && isValidEmail(data.email)
+        && data.hasAccess is bool
+        && isValidLessonList(data.completedLessons)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPaymentRequest(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'payerName',
+          'email',
+          'senderReference',
+          'amount',
+          'bankName',
+          'status',
+          'adminNote',
+          'reviewedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'payerName',
+          'email',
+          'senderReference',
+          'amount',
+          'bankName',
+          'status',
+          'adminNote',
+          'reviewedBy',
+          'createdAt',
+          'updatedAt',
+          'reviewedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.payerName is string
+        && data.payerName.size() >= 2
+        && data.payerName.size() <= 100
+        && isValidEmail(data.email)
+        && data.senderReference is string
+        && data.senderReference.size() <= 120
+        && (data.amount is int || data.amount is float)
+        && data.amount == 2000
+        && data.bankName is string
+        && data.bankName.size() >= 2
+        && data.bankName.size() <= 40
+        && data.status is string
+        && data.status in ['pending', 'approved', 'rejected']
+        && data.adminNote is string
+        && data.adminNote.size() <= 300
+        && data.reviewedBy is string
+        && data.reviewedBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('reviewedAt' in data) || data.reviewedAt is timestamp);
+    }
+
+    function isValidAdminRecord(data, adminUid) {
+      return data.keys().hasAll(['uid', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'role', 'createdAt'])
+        && isValidId(data.uid)
+        && data.uid == adminUid
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // /admins/{adminUid} — Trusted Admin Role Registry
+    // -------------------------------------------------------------------------
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isSignedIn() && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isBootstrappedAdmin()
+        && isValidId(adminUid)
+        && isValidAdminRecord(incoming(), adminUid)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isBootstrappedAdmin() && isValidId(adminUid);
+    }
+
+    // -------------------------------------------------------------------------
+    // /users/{userId} — Student Profile & Entitlement (PII Isolated)
+    // -------------------------------------------------------------------------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().hasAccess == false
+        && incoming().completedLessons.size() == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Owner (student) updates displayName or lesson progress only.
+          (
+            isOwner(userId)
+            && incoming().email == existing().email
+            && incoming().hasAccess == existing().hasAccess
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'completedLessons',
+              'updatedAt'
+            ])
+          )
+          ||
+          // Tier 2: Admin grants or revokes All-Access Pass.
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'hasAccess',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // -------------------------------------------------------------------------
+    // /paymentRequests/{userId} — ₦2,000 OPay Transfer Proof Requests
+    // -------------------------------------------------------------------------
+    match /paymentRequests/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidPaymentRequest(incoming(), userId)
+        && incoming().status == 'pending'
+        && incoming().adminNote == ''
+        && incoming().reviewedBy == ''
+        && !('reviewedAt' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(userId));
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidPaymentRequest(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().amount == existing().amount
+        && incoming().bankName == existing().bankName
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Student updates or resubmits while not approved (terminal state locked for students).
+          (
+            isOwner(userId)
+            && existing().status != 'approved'
+            && incoming().status == 'pending'
+            && incoming().adminNote == existing().adminNote
+            && incoming().reviewedBy == existing().reviewedBy
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'payerName',
+              'email',
+              'senderReference',
+              'status',
+              'updatedAt'
+            ])
+          )
+          ||
+          // Action 2: Admin approves, rejects, or revokes with atomic sync to users/{userId}.hasAccess.
+          (
+            isAdmin()
+            && incoming().reviewedBy == request.auth.uid
+            && 'reviewedAt' in incoming()
+            && incoming().reviewedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'adminNote',
+              'reviewedBy',
+              'reviewedAt',
+              'updatedAt'
+            ])
+            && (
+              (
+                incoming().status == 'approved'
+                && getAfter(/databases/$(database)/documents/users/$(userId)).data.hasAccess == true
+              )
+              ||
+              (
+                incoming().status in ['pending', 'rejected']
+                && getAfter(/databases/$(database)/documents/users/$(userId)).data.hasAccess == false
+              )
+            )
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+  }
+}

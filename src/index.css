@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid #c026d3;
+    outline-offset: 2px;
+  }
+}
+
+.balance-text {
+  text-wrap: balance;
+}
+
+.hero-academy-bg {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(168, 85, 247, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 82% 72%, rgba(217, 70, 239, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 50% 45%, rgba(126, 34, 206, 0.35) 0%, transparent 60%),
+    linear-gradient(135deg, #0b112f 0%, #240846 42%, #480960 78%, #1e0b42 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
