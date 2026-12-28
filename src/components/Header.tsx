@@ -57,17 +57,17 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-700/60 dark:bg-[#1A2230]/95 transition-colors">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8">
         {/* Left: Brand logo + Navigation links */}
         <div className="flex items-center gap-6 lg:gap-8 min-w-0">
           <a
             href="#top"
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
+            className="flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 min-w-0 group"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-fuchsia-500 text-white shadow-sm">
-              <Brain className="w-5 h-5" aria-hidden="true" />
+            <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-fuchsia-500 text-white shadow-sm">
+              <Brain className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             </span>
-            <span className="font-display text-lg font-bold tracking-tight bg-gradient-to-r from-violet-500 to-fuchsia-500 bg-clip-text text-transparent dark:from-violet-400 dark:to-fuchsia-400">
+            <span className="font-display text-[15px] sm:text-lg font-bold tracking-tight bg-gradient-to-r from-violet-500 to-fuchsia-500 bg-clip-text text-transparent dark:from-violet-400 dark:to-fuchsia-400">
               AI Creator Academy
             </span>
           </a>
@@ -89,7 +89,7 @@ export function Header({
         </div>
 
         {/* Center/Right: Search bar + Utility icons + Sign In */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
           <form onSubmit={handleSearchSubmit} className="hidden md:block relative">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
@@ -109,18 +109,18 @@ export function Header({
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/60 dark:hover:text-white transition-colors"
+            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/60 dark:hover:text-white transition-colors"
           >
-            {isDark ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
+            {isDark ? <Sun className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" /> : <Moon className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />}
           </button>
 
           <button
             type="button"
             onClick={onOpenCart}
             aria-label={`Open course cart (${cartCount} items)`}
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/60 dark:hover:text-white transition-colors"
+            className="relative inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/60 dark:hover:text-white transition-colors"
           >
-            <ShoppingCart className="w-[18px] h-[18px]" />
+            <ShoppingCart className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
             {cartCount > 0 && (
               <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-fuchsia-600 px-1 text-[10px] font-bold text-white tabular-nums">
                 {cartCount}
@@ -153,9 +153,9 @@ export function Header({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-700 dark:border-slate-600 dark:text-slate-200"
+            className="inline-flex lg:hidden h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-700 dark:border-slate-600 dark:text-slate-200"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
           </button>
         </div>
       </div>
