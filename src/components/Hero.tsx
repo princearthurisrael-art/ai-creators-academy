@@ -44,9 +44,9 @@ export function Hero({ onWatchDemo }: HeroProps) {
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            Join thousands of students learning AI tutorials, image and video creation, prompt
-            engineering, essential tools, and real business skills — built for both beginners and
-            professionals.
+            Practical step-by-step written lessons, Google Flow video guides, realistic photo &amp;
+            graphic design prompts, website-building templates, and AI business skills — built for
+            beginners and working creators.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -64,7 +64,7 @@ export function Hero({ onWatchDemo }: HeroProps) {
               className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/5 px-7 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/15 hover:border-white/60 transition-colors whitespace-nowrap shrink-0"
             >
               <Play className="w-4 h-4" aria-hidden="true" />
-              Watch Demo
+              Preview Inside
             </button>
           </div>
 

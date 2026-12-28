@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { GRADUATE_TESTIMONIALS } from '../data/academyData';
+import { PROJECT_OUTCOMES } from '../data/academyData';
 
 const STORAGE_NEWSLETTER_KEY = 'aca_website_newsletter';
 
@@ -86,29 +86,39 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Graduate stories */}
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {GRADUATE_TESTIMONIALS.map((story) => (
-            <figure
-              key={story.id}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700/70 dark:bg-[#1B2433]"
-            >
-              <div>
-                <p className="font-mono text-xs font-medium text-purple-600 dark:text-fuchsia-400 tabular-nums">
-                  {story.result}
-                </p>
-                <blockquote className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-                  &ldquo;{story.quote}&rdquo;
-                </blockquote>
+        {/* Concrete project outcomes */}
+        <div className="mt-14">
+          <div className="mb-6">
+            <p className="text-sm font-semibold text-fuchsia-600 dark:text-fuchsia-400">
+              What You Will Actually Build
+            </p>
+            <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              3 concrete portfolio projects inside the library
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {PROJECT_OUTCOMES.map((project) => (
+              <div
+                key={project.id}
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700/70 dark:bg-[#1B2433]"
+              >
+                <div>
+                  <p className="font-mono text-xs font-medium text-purple-600 dark:text-fuchsia-400 tabular-nums">
+                    {project.result}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                    {project.quote}
+                  </p>
+                </div>
+                <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-700/70">
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">{project.name}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {project.role} · {project.company}
+                  </p>
+                </div>
               </div>
-              <figcaption className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-700/70">
-                <p className="text-sm font-bold text-slate-900 dark:text-white">{story.name}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {story.role} · {story.company}
-                </p>
-              </figcaption>
-            </figure>
-          ))}
+            ))}
+          </div>
         </div>
 
         {/* Gradient Call-to-Action Banner */}

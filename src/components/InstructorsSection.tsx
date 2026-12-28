@@ -51,7 +51,7 @@ export function InstructorsSection() {
 
               <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500 dark:border-slate-700/60 dark:text-slate-400 tabular-nums">
                 <span>{instructor.coursesCount} courses</span>
-                <span>{instructor.studentsCount} students</span>
+                <span>{instructor.trackLabel}</span>
               </div>
             </div>
           ))}

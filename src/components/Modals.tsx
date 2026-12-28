@@ -67,37 +67,37 @@ export function WatchDemoModal({ open, onClose }: WatchDemoModalProps) {
             dark
             className="h-full w-full object-cover opacity-80"
           />
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 text-center">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-black/85 via-black/45 to-transparent p-6 text-center">
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white shadow-lg">
               <Play className="w-7 h-7 ml-0.5" aria-hidden="true" />
             </div>
             <p className="mt-4 font-display text-xl font-bold text-white">
-              3-Minute Academy Tour
+              Written Guides &amp; Prompt Vault
             </p>
             <p className="mt-1.5 max-w-md text-xs text-slate-200">
-              See how our beginner-to-pro lessons guide you from first prompt to finished visual
-              campaigns and client offers.
+              Self-paced library of 6 courses, 24 full step-by-step written lessons, a 6-step
+              Google Flow video walkthrough, and 32 curated prompts with custom builders.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-3 text-xs">
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-[#0F1722]">
-            <p className="font-semibold text-slate-900 dark:text-white">Step 1 · Foundations</p>
+            <p className="font-semibold text-slate-900 dark:text-white">Step 1 · 6 Courses</p>
             <p className="mt-1 text-slate-600 dark:text-slate-300">
-              Learn essential AI tools and structured prompting in plain English.
+              24 step-by-step written lessons covering prompting, visuals, Google Flow, and freelancing.
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-[#0F1722]">
-            <p className="font-semibold text-slate-900 dark:text-white">Step 2 · Creation</p>
+            <p className="font-semibold text-slate-900 dark:text-white">Step 2 · Prompt Vault</p>
             <p className="mt-1 text-slate-600 dark:text-slate-300">
-              Produce studio-quality images, videos, and reusable templates.
+              32 copy-ready master prompts, 4 custom prompt builders, and downloadable .txt packs.
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-[#0F1722]">
-            <p className="font-semibold text-slate-900 dark:text-white">Step 3 · Monetize</p>
+            <p className="font-semibold text-slate-900 dark:text-white">Step 3 · Real Projects</p>
             <p className="mt-1 text-slate-600 dark:text-slate-300">
-              Turn real projects into freelance offers, retainers, or digital kits.
+              Follow hands-on exercises to build lookbooks, short Flow promos, and Naira service offers.
             </p>
           </div>
         </div>
@@ -183,7 +183,7 @@ export function CourseSyllabusModal({
             </h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Instructor: {course.instructor} · {course.lessonCount} lessons ·{' '}
-              {hasAccess ? `${doneCount}/${flatLessons.length} preview lessons done` : `${course.students} students`}
+              {hasAccess ? `${doneCount}/${flatLessons.length} lessons done` : course.students}
             </p>
           </div>
           <button

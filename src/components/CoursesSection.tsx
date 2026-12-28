@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, CheckCircle2, Clock, Play, ShoppingCart, Star } from 'lucide-react';
+import { BookOpen, Check, CheckCircle2, Clock, Play, ShoppingCart } from 'lucide-react';
 import { Course, COURSES, PAYMENT_INFO } from '../data/academyData';
 import { SafeImage } from './SafeImage';
 
@@ -241,8 +241,8 @@ export function CoursesSection({
                       <span>
                         {course.level} · {course.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 font-medium text-slate-600 dark:text-slate-300">
+                        <BookOpen className="w-3.5 h-3.5 text-fuchsia-600 dark:text-fuchsia-400" aria-hidden="true" />
                         {course.rating}
                       </span>
                     </div>
