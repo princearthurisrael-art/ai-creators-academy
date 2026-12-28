@@ -27,6 +27,7 @@ interface HeaderProps {
 const NAV_LINKS = [
   { label: 'Home', href: '#top', active: true },
   { label: 'Courses', href: '#courses', active: false },
+  { label: 'Prompts', href: '#prompt-vault', active: false },
   { label: 'Instructors', href: '#instructors', active: false },
   { label: 'About', href: '#about', active: false },
 ];

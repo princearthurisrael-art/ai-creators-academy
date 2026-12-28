@@ -21,6 +21,7 @@ import { PaymentRequestRecord, SubmitPaymentInput, useAuth } from '../context/Au
 import { BLUEPRINT_LIMITS, formatAuthError } from '../firebase';
 import { SafeImage } from './SafeImage';
 import heroCreatorStudioImg from '../assets/images/hero_creator_studio_1798437807027.jpg';
+import { FULL_LESSON_DETAILS } from '../data/lessonContent';
 
 interface WatchDemoModalProps {
   open: boolean;
@@ -127,6 +128,7 @@ export function CourseSyllabusModal({
   onClose,
 }: CourseSyllabusModalProps) {
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
+  const [copiedPromptKey, setCopiedPromptKey] = useState<string | null>(null);
 
   useEffect(() => {
     if (course && hasAccess) {
@@ -135,13 +137,25 @@ export function CourseSyllabusModal({
     } else {
       setActiveLessonId(null);
     }
+    setCopiedPromptKey(null);
   }, [course, hasAccess]);
 
   if (!course) return null;
 
   const flatLessons = course.modules.flatMap((m) => m.lessons);
   const activeLesson = flatLessons.find((l) => l.id === activeLessonId) || flatLessons[0];
+  const activeDetail = activeLesson ? FULL_LESSON_DETAILS[activeLesson.id] : undefined;
   const doneCount = flatLessons.filter((l) => completedLessons.includes(l.id)).length;
+
+  const handleCopyLessonPrompt = async (key: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Ignore clipboard failures
+    }
+    setCopiedPromptKey(key);
+    setTimeout(() => setCopiedPromptKey(null), 1800);
+  };
 
   return (
     <div
@@ -185,21 +199,99 @@ export function CourseSyllabusModal({
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Active Lesson Player Panel when unlocked */}
           {hasAccess && activeLesson && (
-            <div className="rounded-xl border border-emerald-500/35 bg-emerald-50/70 p-5 dark:bg-emerald-500/10">
-              <div className="flex items-center justify-between gap-2 text-xs text-emerald-700 dark:text-emerald-300">
-                <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                  Current Lesson
-                </span>
-                <span className="font-mono tabular-nums">{activeLesson.duration}</span>
+            <div className="rounded-xl border border-emerald-500/35 bg-emerald-50/70 p-5 dark:bg-emerald-500/10 space-y-4">
+              <div>
+                <div className="flex items-center justify-between gap-2 text-xs text-emerald-700 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                    Full Step-by-Step Lesson
+                  </span>
+                  <span className="font-mono tabular-nums">{activeLesson.duration}</span>
+                </div>
+                <h4 className="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">
+                  {activeLesson.title}
+                </h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                  {activeDetail?.goal || activeLesson.summary}
+                </p>
               </div>
-              <h4 className="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">
-                {activeLesson.title}
-              </h4>
-              <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-                {activeLesson.summary}
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+
+              {activeDetail && (
+                <>
+                  <div className="rounded-lg border border-emerald-500/20 bg-white/80 p-4 dark:bg-[#0F1722]/90">
+                    <p className="text-xs font-bold text-slate-900 dark:text-white">
+                      Step-by-Step Guide
+                    </p>
+                    <ol className="mt-2.5 space-y-2 list-decimal pl-4 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                      {activeDetail.steps.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
+                    <div className="rounded-lg border border-slate-200 bg-white/80 p-3.5 dark:border-slate-700 dark:bg-[#0F1722]/80">
+                      <p className="font-bold text-purple-700 dark:text-fuchsia-300">
+                        Hands-on Exercise
+                      </p>
+                      <p className="mt-1 leading-relaxed text-slate-600 dark:text-slate-300">
+                        {activeDetail.exercise}
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-slate-200 bg-white/80 p-3.5 dark:border-slate-700 dark:bg-[#0F1722]/80">
+                      <p className="font-bold text-amber-700 dark:text-amber-300">Pro Tip</p>
+                      <p className="mt-1 leading-relaxed text-slate-600 dark:text-slate-300">
+                        {activeDetail.proTip}
+                      </p>
+                    </div>
+                  </div>
+
+                  {activeDetail.prompts.length > 0 && (
+                    <div className="space-y-2.5">
+                      <p className="text-xs font-bold text-slate-900 dark:text-white">
+                        Lesson Prompt Templates ({activeDetail.prompts.length})
+                      </p>
+                      {activeDetail.prompts.map((lp, pIdx) => {
+                        const pKey = `${activeLesson.id}-${pIdx}`;
+                        return (
+                          <div
+                            key={pKey}
+                            className="rounded-lg border border-purple-200 bg-white p-3.5 dark:border-fuchsia-500/30 dark:bg-[#1D1836]"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <p className="text-xs font-semibold text-purple-700 dark:text-fuchsia-300">
+                                {lp.title}
+                              </p>
+                              <button
+                                type="button"
+                                onClick={() => void handleCopyLessonPrompt(pKey, lp.prompt)}
+                                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md bg-gradient-to-r from-violet-600 to-fuchsia-500 px-2.5 text-[11px] font-semibold text-white"
+                              >
+                                {copiedPromptKey === pKey ? (
+                                  <>
+                                    <Check className="w-3 h-3" />
+                                    Copied
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3 h-3" />
+                                    Copy
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                            <p className="mt-2 font-mono text-[11px] leading-relaxed text-slate-800 dark:text-slate-100 whitespace-pre-line">
+                              {lp.prompt}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </>
+              )}
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => onToggleLesson(activeLesson.id)}

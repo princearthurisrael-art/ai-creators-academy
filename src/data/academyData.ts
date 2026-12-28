@@ -528,10 +528,10 @@ export const TOOL_RESOURCES: ToolResource[] = [
   },
   {
     id: 't-3',
-    name: 'Veo Motion Video',
+    name: 'Google Flow (Veo) Video',
     category: 'Video Creation',
-    pricing: 'Credit-based',
-    summary: 'Turn storyboard keyframes into smooth, cinema-grade short shots and launch reels.',
+    pricing: 'Included w/ AI Plan',
+    summary: 'Turn scripts, frames, and reference ingredients into multi-shot cinema clips in Scenebuilder (labs.google/flow).',
     recommendedFor: 'Creators & Filmmakers',
   },
   {

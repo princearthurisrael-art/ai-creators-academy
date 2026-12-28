@@ -13,6 +13,7 @@ import {
   WatchDemoModal,
 } from './components/Modals';
 import { OfferingsSection } from './components/OfferingsSection';
+import { PromptVaultSection } from './components/PromptVaultSection';
 import { ResourcesSection } from './components/ResourcesSection';
 import { VisualShowcaseSection } from './components/VisualShowcaseSection';
 import { useAuth } from './context/AuthContext';
@@ -118,6 +119,10 @@ export default function App() {
         />
         <VisualShowcaseSection />
         <ResourcesSection />
+        <PromptVaultSection
+          hasAccess={hasAccess}
+          onOpenPayment={() => setCartOpen(true)}
+        />
         <InstructorsSection />
         <AboutSection />
       </main>
