@@ -25,11 +25,11 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#top', active: true },
-  { label: 'Courses', href: '#courses', active: false },
-  { label: 'Prompts', href: '#prompt-vault', active: false },
-  { label: 'Instructors', href: '#instructors', active: false },
-  { label: 'About', href: '#about', active: false },
+  { label: 'Courses', href: '#courses' },
+  { label: 'Prompts', href: '#prompt-vault' },
+  { label: 'Instructors', href: '#instructors' },
+  { label: 'About', href: '#about' },
+  { label: 'FAQ', href: '#faq' },
 ];
 
 export function Header({
@@ -80,11 +80,7 @@ export function Header({
               <a
                 key={link.href}
                 href={link.href}
-                className={`whitespace-nowrap shrink-0 transition-colors ${
-                  link.active
-                    ? 'text-fuchsia-600 dark:text-fuchsia-400 font-semibold'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
-                }`}
+                className="whitespace-nowrap shrink-0 text-slate-600 underline-offset-8 hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-white transition-colors"
               >
                 {link.label}
               </a>
@@ -188,11 +184,7 @@ export function Header({
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className={`py-2.5 text-sm font-medium border-b border-slate-100 dark:border-slate-700/60 last:border-b-0 ${
-                  link.active
-                    ? 'text-fuchsia-600 dark:text-fuchsia-400 font-semibold'
-                    : 'text-slate-700 dark:text-slate-200'
-                }`}
+                className="py-2.5 text-sm font-medium text-slate-700 border-b border-slate-100 dark:border-slate-700/60 dark:text-slate-200 last:border-b-0"
               >
                 {link.label}
               </a>

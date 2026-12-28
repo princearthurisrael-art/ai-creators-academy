@@ -18,6 +18,7 @@ interface CoursesSectionProps {
 const CATEGORIES = [
   'All Courses',
   'Beginner',
+  'Web & Design',
   'Image & Video',
   'Prompt Engineering',
   'AI Business',
@@ -45,7 +46,8 @@ export function CoursesSection({
       if (activeTab === 'Beginner' && course.level !== 'Beginner') return false;
       if (activeTab === 'Professional' && course.level !== 'Professional') return false;
       if (
-        (activeTab === 'Image & Video' ||
+        (activeTab === 'Web & Design' ||
+          activeTab === 'Image & Video' ||
           activeTab === 'Prompt Engineering' ||
           activeTab === 'AI Business') &&
         course.category !== activeTab
@@ -164,29 +166,30 @@ export function CoursesSection({
           </div>
         )}
 
-        {/* Interactive filter bar */}
-        <div
-          role="group"
-          aria-label="Filter courses"
-          className="mt-8 flex flex-wrap gap-2"
-        >
-          {CATEGORIES.map((tab) => {
-            const active = activeTab === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setActiveTab(tab)}
-                className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white shadow-sm'
-                    : 'border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-[#1E2736] dark:text-slate-300 dark:hover:bg-[#263245]'
-                }`}
-              >
-                {tab}
-              </button>
-            );
-          })}
+        {/* Interactive filter bar + honest count */}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div role="group" aria-label="Filter courses" className="flex flex-wrap gap-2">
+            {CATEGORIES.map((tab) => {
+              const active = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveTab(tab)}
+                  className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white shadow-sm'
+                      : 'border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-[#1E2736] dark:text-slate-300 dark:hover:bg-[#263245]'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+            Showing {filteredCourses.length} of {COURSES.length} courses
+          </p>
         </div>
 
         {filteredCourses.length === 0 ? (
@@ -217,10 +220,15 @@ export function CoursesSection({
                 completedLessons.includes(l.id)
               ).length;
 
+              const courseNum = String(COURSES.findIndex((c) => c.id === course.id) + 1).padStart(
+                2,
+                '0'
+              );
+
               return (
                 <article
                   key={course.id}
-                  className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-700/70 dark:bg-[#1B2433] transition-colors"
+                  className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-700/70 dark:bg-[#1B2433] transition-colors hover:border-slate-300 dark:hover:border-slate-600"
                 >
                   <button
                     type="button"
@@ -238,8 +246,11 @@ export function CoursesSection({
 
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                      <span>
-                        {course.level} · {course.category}
+                      <span className="truncate">
+                        <span className="font-mono tabular-nums text-slate-400 dark:text-slate-500">
+                          {courseNum}
+                        </span>{' '}
+                        · {course.level} · {course.category}
                       </span>
                       <span className="inline-flex items-center gap-1 font-medium text-slate-600 dark:text-slate-300">
                         <BookOpen className="w-3.5 h-3.5 text-fuchsia-600 dark:text-fuchsia-400" aria-hidden="true" />

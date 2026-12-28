@@ -4,6 +4,10 @@ import showcaseArchImg from '../assets/images/showcase_image_architecture_179843
 import courseBusinessImg from '../assets/images/course_business_studio_1798437808927.jpg';
 import showcaseProductImg from '../assets/images/showcase_product_botanical_1798437807404.jpg';
 import showcaseVideoImg from '../assets/images/showcase_video_cinematic_1798437807052.jpg';
+import courseWebsiteImg from '../assets/images/course_website_builder_1798468233706.jpg';
+import courseGraphicImg from '../assets/images/course_graphic_design_1798468234456.jpg';
+import coursePortraitImg from '../assets/images/course_realistic_portraits_1798468234836.jpg';
+import courseAutomationImg from '../assets/images/course_social_automation_1798468235439.jpg';
 
 export type SkillLevel = 'Beginner' | 'Intermediate' | 'Professional';
 
@@ -27,6 +31,7 @@ export interface Course {
     | 'AI Tutorials'
     | 'Image & Video'
     | 'Prompt Engineering'
+    | 'Web & Design'
     | 'Tools & Resources'
     | 'AI Business';
   duration: string;
@@ -113,11 +118,13 @@ export const PAYMENT_INFO = {
   whatsappNumber: '2347076823346',
   // Update this to your preferred receipt email
   supportEmail: 'princearthurisrael@gmail.com',
+  // Short public share link for students
+  siteUrl: 'https://tinyurl.com/ai-creator-academy',
 };
 
 export const STATS_STRIP = [
-  { id: 'courses', value: '6', label: 'Structured Courses', icon: 'book' as const },
-  { id: 'lessons', value: '24', label: 'Full Written Lessons', icon: 'award' as const },
+  { id: 'courses', value: '10', label: 'Structured Courses', icon: 'book' as const },
+  { id: 'lessons', value: '40', label: 'Full Written Lessons', icon: 'award' as const },
   { id: 'prompts', value: '32+', label: 'Curated Prompts & Builder', icon: 'star' as const },
   { id: 'price', value: '₦2,000', label: 'One-Time All-Access', icon: 'users' as const },
 ];
@@ -127,8 +134,8 @@ export const OFFERING_FEATURES: OfferingFeature[] = [
     id: 'tutorials',
     title: 'AI Tutorials & Lessons',
     description:
-      '24 step-by-step written lessons with hands-on exercises, pro tips, and copy-ready prompts built around real projects.',
-    meta: '24 Full Lessons',
+      '40 step-by-step written lessons with hands-on exercises, pro tips, and copy-ready prompts built around real projects.',
+    meta: '40 Full Lessons',
     href: '#courses',
     iconName: 'book',
   },
@@ -172,8 +179,8 @@ export const OFFERING_FEATURES: OfferingFeature[] = [
     id: 'levels',
     title: 'Courses for Beginners & Professionals',
     description:
-      'Start with plain-English foundations, then move directly into commercial product staging, Google Flow ads, and client work.',
-    meta: '6 Learning Tracks',
+      'Start with plain-English foundations, then move directly into websites, brand design, realistic photography, Google Flow, and automation.',
+    meta: '10 Learning Tracks',
     href: '#courses',
     iconName: 'award',
   },
@@ -498,6 +505,218 @@ export const COURSES: Course[] = [
       },
     ],
   },
+  {
+    id: 'ai-websites',
+    title: 'AI Website Building (No-Code & Prompts)',
+    level: 'Beginner',
+    category: 'Web & Design',
+    duration: 'Self-paced',
+    lessonCount: 4,
+    instructor: 'David Okafor',
+    price: 2000,
+    rating: 'Written Guide',
+    students: '4 full lessons + prompts',
+    summary:
+      'Plan, write, prompt, and launch clean mobile-first business and portfolio websites without memorizing complex code.',
+    outcome: 'Ship a fast, trustworthy website with WhatsApp preview tags and working CTAs.',
+    image: courseWebsiteImg,
+    imageAlt: 'Laptop displaying a minimalist website wireframe beside a grid sketchbook on a walnut desk',
+    modules: [
+      {
+        title: 'Planning & Conversion Copy',
+        lessons: [
+          {
+            id: 'web-1',
+            title: 'Planning a 5-section mobile-first website',
+            duration: '12 min read',
+            summary: 'Structure every section around one clear visitor action before building.',
+          },
+          {
+            id: 'web-2',
+            title: 'Writing clear headlines, offers & FAQ copy',
+            duration: '12 min read',
+            summary: 'Build instant trust on phone screens with short, honest words.',
+          },
+        ],
+      },
+      {
+        title: 'Building & Launching Live',
+        lessons: [
+          {
+            id: 'web-3',
+            title: 'Building responsive layouts with AI prompts',
+            duration: '15 min read',
+            summary: 'Turn your outline into a polished, mobile-checked website cleanly.',
+          },
+          {
+            id: 'web-4',
+            title: 'Publishing, custom links & WhatsApp previews',
+            duration: '10 min read',
+            summary: 'Run a 12-point QA check and share a sharp preview link everywhere.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'graphic-design',
+    title: 'Graphic Design & Brand Kits with AI',
+    level: 'Beginner',
+    category: 'Web & Design',
+    duration: 'Self-paced',
+    lessonCount: 4,
+    instructor: 'Elena Rostova',
+    price: 2000,
+    rating: 'Written Guide',
+    students: '4 full lessons + prompts',
+    summary:
+      'Design cohesive color kits, clean flyer backdrops, Instagram carousels, and editable client Canva packs that look studio-made.',
+    outcome: 'Build a reusable brand identity kit and polished social media flyer system.',
+    image: courseGraphicImg,
+    imageAlt: 'Minimalist graphic design swatch cards in violet, slate, and alabaster on dark stone desk',
+    modules: [
+      {
+        title: 'Brand Identity & Visual Assets',
+        lessons: [
+          {
+            id: 'gd-1',
+            title: 'Creating a 60-30-10 brand kit & font pairing',
+            duration: '12 min read',
+            summary: 'Lock consistent colors and readable typography across every post.',
+          },
+          {
+            id: 'gd-2',
+            title: 'Generating flyer backgrounds with clean text space',
+            duration: '12 min read',
+            summary: 'Prompt balanced negative space with zero garbled AI letters.',
+          },
+        ],
+      },
+      {
+        title: 'Social Graphics & Client Packs',
+        lessons: [
+          {
+            id: 'gd-3',
+            title: 'High-converting carousels & WhatsApp flyers',
+            duration: '12 min read',
+            summary: 'Apply size hierarchy and safe zones for crisp mobile reading.',
+          },
+          {
+            id: 'gd-4',
+            title: 'Logo concepts, print PDFs & client handoff',
+            duration: '10 min read',
+            summary: 'Deliver vector-clean files and editable Canva templates smoothly.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'realistic-photos',
+    title: 'Realistic AI Photography & Portraits',
+    level: 'Intermediate',
+    category: 'Image & Video',
+    duration: 'Self-paced',
+    lessonCount: 4,
+    instructor: 'Elena Rostova',
+    price: 2000,
+    rating: 'Written Guide',
+    students: '4 full lessons + prompts',
+    summary:
+      'Eliminate plastic CGI skin and master natural window lighting, real camera lenses, cultural portraits, and clean retouching.',
+    outcome: 'Produce lifelike editorial, corporate, and lifestyle portraits across styles.',
+    image: coursePortraitImg,
+    imageAlt: 'Minimalist photography studio with mirrorless 85mm camera and diffused softbox light',
+    modules: [
+      {
+        title: 'Realism & Lighting Direction',
+        lessons: [
+          {
+            id: 'rp-1',
+            title: 'Replacing buzzwords with real camera optics',
+            duration: '12 min read',
+            summary: 'Prompt authentic skin texture, pores, catchlights, and natural light.',
+          },
+          {
+            id: 'rp-2',
+            title: 'Studio, corporate, street & B&W portrait recipes',
+            duration: '14 min read',
+            summary: 'Switch lighting and color mood reliably across client styles.',
+          },
+        ],
+      },
+      {
+        title: 'Authentic Styling & Retouching',
+        lessons: [
+          {
+            id: 'rp-3',
+            title: 'Authentic African & global lifestyle photography',
+            duration: '12 min read',
+            summary: 'Direct accurate fabrics, undertones, sunlight, and real locations.',
+          },
+          {
+            id: 'rp-4',
+            title: 'Spot-fixing flaws & mobile Lightroom grading',
+            duration: '10 min read',
+            summary: 'Audit hands and eyes at 100% zoom and add cohesive film grain.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'content-automation',
+    title: 'Content Systems, Reels & AI Automation',
+    level: 'Professional',
+    category: 'AI Business',
+    duration: 'Self-paced',
+    lessonCount: 4,
+    instructor: 'Maya Chen',
+    price: 2000,
+    rating: 'Written Guide',
+    students: '4 full lessons + prompts',
+    summary:
+      'Batch a month of content in one hour, repurpose 1 idea into 7 posts, automate drafts in Make.com, and track sales metrics.',
+    outcome: 'Run a calm weekly publishing and inquiry-drafting workflow without burnout.',
+    image: courseAutomationImg,
+    imageAlt: 'Creator desk with smartphone tripod, microphone, laptop, and content calendar in daylight',
+    modules: [
+      {
+        title: 'Batching & Repurposing Systems',
+        lessons: [
+          {
+            id: 'auto-1',
+            title: 'Planning 30 days of Teach, Show & Offer posts',
+            duration: '12 min read',
+            summary: 'Turn real buyer questions into a balanced monthly calendar.',
+          },
+          {
+            id: 'auto-2',
+            title: 'Turning 1 core idea into 7 platform formats',
+            duration: '12 min read',
+            summary: 'Create Reels, carousels, Status teasers, and captions in one sitting.',
+          },
+        ],
+      },
+      {
+        title: 'Automation & Growth Tracking',
+        lessons: [
+          {
+            id: 'auto-3',
+            title: 'No-code intake & draft workflows in Make.com',
+            duration: '15 min read',
+            summary: 'Save inquiries and draft replies automatically with human approval.',
+          },
+          {
+            id: 'auto-4',
+            title: 'Tracking the 4 metrics that drive real orders',
+            duration: '10 min read',
+            summary: 'Review clicks, inquiries, and top hooks every 30 days.',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const VISUAL_SHOWCASE: VisualShowcaseItem[] = [
@@ -624,30 +843,30 @@ export const INSTRUCTORS: Instructor[] = [
     id: 'inst-1',
     name: 'Maya Chen',
     role: 'Curriculum Track Lead',
-    specialty: 'AI Foundations & Business Strategy',
-    bio: 'Designs practical beginner workflows, service offer templates, client pitch scripts, and pricing guides built for everyday creators.',
-    coursesCount: 2,
-    trackLabel: '8 written lessons',
+    specialty: 'AI Foundations, Business & Automation',
+    bio: 'Designs practical beginner workflows, content calendars, no-code draft automations, client pitch scripts, and Naira pricing guides.',
+    coursesCount: 3,
+    trackLabel: '12 written lessons',
     initials: 'MC',
   },
   {
     id: 'inst-2',
     name: 'Elena Rostova',
     role: 'Visual Direction Lead',
-    specialty: 'AI Image & Product Photography',
-    bio: 'Crafts camera-lens recipes, natural lighting guides, shadow setups, and commercial product lookbook frameworks.',
-    coursesCount: 2,
-    trackLabel: '8 written lessons',
+    specialty: 'AI Photography, Design & Product Visuals',
+    bio: 'Crafts camera-lens recipes, natural lighting guides, realistic portraits, brand kits, flyer layouts, and product lookbook frameworks.',
+    coursesCount: 4,
+    trackLabel: '16 written lessons',
     initials: 'ER',
   },
   {
     id: 'inst-3',
     name: 'David Okafor',
-    role: 'Workflow & Video Lead',
-    specialty: 'Prompt Engineering & Google Flow',
-    bio: 'Structures reusable 5-part prompt architectures, Google Flow video pipelines, Scenebuilder pacing, and editing checklists.',
-    coursesCount: 2,
-    trackLabel: '8 written lessons',
+    role: 'Workflow, Web & Video Lead',
+    specialty: 'Prompts, AI Websites & Google Flow',
+    bio: 'Structures reusable 5-part prompt architectures, mobile-first website workflows, Google Flow video pipelines, and editing checklists.',
+    coursesCount: 3,
+    trackLabel: '12 written lessons',
     initials: 'DO',
   },
 ];

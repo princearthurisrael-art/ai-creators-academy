@@ -75,7 +75,7 @@ export function WatchDemoModal({ open, onClose }: WatchDemoModalProps) {
               Written Guides &amp; Prompt Vault
             </p>
             <p className="mt-1.5 max-w-md text-xs text-slate-200">
-              Self-paced library of 6 courses, 24 full step-by-step written lessons, a 6-step
+              Self-paced library of 10 courses, 40 full step-by-step written lessons, a 6-step
               Google Flow video walkthrough, and 32 curated prompts with custom builders.
             </p>
           </div>
@@ -83,9 +83,9 @@ export function WatchDemoModal({ open, onClose }: WatchDemoModalProps) {
 
         <div className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-3 text-xs">
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-[#0F1722]">
-            <p className="font-semibold text-slate-900 dark:text-white">Step 1 · 6 Courses</p>
+            <p className="font-semibold text-slate-900 dark:text-white">Step 1 · 10 Courses</p>
             <p className="mt-1 text-slate-600 dark:text-slate-300">
-              24 step-by-step written lessons covering prompting, visuals, Google Flow, and freelancing.
+              40 step-by-step written lessons covering prompting, websites, design, photos, Google Flow, and freelancing.
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-[#0F1722]">

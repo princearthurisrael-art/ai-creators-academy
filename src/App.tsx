@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AdminPanelModal } from './components/AdminPanelModal';
 import { CoursesSection } from './components/CoursesSection';
+import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -125,6 +126,7 @@ export default function App() {
         />
         <InstructorsSection />
         <AboutSection />
+        <FAQSection />
       </main>
 
       <Footer />

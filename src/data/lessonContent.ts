@@ -629,4 +629,408 @@ export const FULL_LESSON_DETAILS: Record<string, FullLessonDetail> = {
       },
     ],
   },
+  // --- Course 7: AI Website Building (No-Code & Prompts) ---
+  'web-1': {
+    goal: 'Plan a clean, mobile-friendly website structure before generating a single line of code or layout.',
+    steps: [
+      'Write down the single action every visitor should take (e.g., buy a product, book a call, or message on WhatsApp).',
+      'Sketch 5 clear sections on paper in order: Hero Headline, What You Offer, Proof/Projects, Pricing/FAQ, and Final Call to Action.',
+      'Draft real headlines, short paragraphs, and exact prices in a plain document so the site never relies on dummy filler text.',
+      'Choose 1 primary brand color, 1 neutral background (light or dark), and 2 readable Google Fonts before opening your builder.',
+    ],
+    exercise:
+      'Write the 5-section outline for your own portfolio, business page, or client website using the prompt below.',
+    proTip:
+      'A simple 1-page site with clear pricing and a working WhatsApp button beats a cluttered 8-page site every time.',
+    prompts: [
+      {
+        title: '5-Section Website Sitemap & Wireframe',
+        prompt:
+          'Act as a senior conversion web designer. Plan a clean mobile-first 1-page website for [business/service] serving [target audience] in [location]. Give me the exact 5 sections in order, the goal of each section, a headline under 8 words, a 2-sentence subheadline, and the single button label for each CTA. Ban generic buzzwords.',
+      },
+      {
+        title: 'Brand Palette & Font Pairing Spec',
+        prompt:
+          'Suggest a clean, high-contrast color palette (background, surface card, primary text, muted text, and 1 accent color with hex codes) plus 1 display font and 1 body Google Font for a [industry] website aiming to feel [trustworthy / bold / calm / luxury]. Include WCAG contrast notes.',
+      },
+    ],
+  },
+  'web-2': {
+    goal: 'Write website copy that builds trust fast and drives clicks on small mobile screens.',
+    steps: [
+      'Open your Hero headline with the exact result you give customers in 6–10 plain words—never vague slogans.',
+      'Turn every feature list into customer benefits (e.g., "Same-day Lagos delivery" instead of "Fast logistics").',
+      'Add a short FAQ section answering the top 4 objections (price, timeline, refund/support, and how payment works).',
+      'Trim every paragraph on mobile down to 2–3 lines max so visitors scan effortlessly without zooming.',
+    ],
+    exercise:
+      'Rewrite the Hero headline, subheadline, and 3 FAQ answers for a real local business using the copy prompt below.',
+    proTip:
+      'Place real prices, phone numbers, or delivery timelines in plain sight—hidden prices lose half of ready buyers.',
+    prompts: [
+      {
+        title: 'High-Trust Landing Page Copywriter',
+        prompt:
+          'Write complete, plain-English landing page copy for [business/product] priced at [price]. Include: Hero headline & subheadline, 3 benefit blocks, a concise "How It Works" in 3 steps, 4 real FAQ questions & answers, and 1 closing CTA. Keep every sentence short and natural for Nigerian/global mobile readers.',
+      },
+      {
+        title: 'Mobile Readability & Clarity Audit',
+        prompt:
+          'Review this website copy for confusion, buzzwords, and long sentences: [paste draft]. Rewrite it so a first-time visitor understands what I sell, how much it costs, and how to buy within 5 seconds on a phone screen.',
+      },
+    ],
+  },
+  'web-3': {
+    goal: 'Turn your outline into a responsive, working website using modern AI builders and clean prompts.',
+    steps: [
+      'Feed your full 5-section outline, real copy, hex colors, and contact links into one clear build prompt.',
+      'Ask explicitly for mobile-first responsive grids, dark/light contrast, sticky clean navigation, and working links.',
+      'Test every button, menu drawer, form, and WhatsApp link on your phone viewport (390px wide) right after generation.',
+      'Fix one visual or layout issue per follow-up prompt rather than rewriting the entire site at once.',
+    ],
+    exercise:
+      'Generate a working landing page draft from your Course 7 outline and inspect every section at phone width.',
+    proTip:
+      'Always attach real copy and exact contact details in your first prompt—you avoid 80% of back-and-forth rework.',
+    prompts: [
+      {
+        title: 'Complete Website Build Prompt',
+        prompt:
+          'Build a clean, responsive, mobile-first website for [brand name] using React and Tailwind CSS. Brand colors: background [hex], accent [hex]. Sections: simple 3-zone header, hero with CTA to [WhatsApp/email/anchor], 3-card services/products grid, about + real workflow steps, FAQ accordion, and clean footer. Use real copy below: [paste copy]. Ensure accessible contrast and zero broken image placeholders.',
+      },
+      {
+        title: 'Targeted UI Polish Follow-Up',
+        prompt:
+          'Inspect the current page and apply these exact improvements only—do not alter working logic: 1) tighten vertical spacing on mobile sections, 2) balance headline wrapping so no single word sits alone, 3) ensure all nav links stay on one line, and 4) verify every button has visible focus and hover states.',
+      },
+    ],
+  },
+  'web-4': {
+    goal: 'Publish your site live, set up a clean share link or custom domain, and prepare a pre-launch checklist.',
+    steps: [
+      'Update the HTML page title, meta description, and OpenGraph tags so your site looks sharp when shared on WhatsApp.',
+      'Deploy on GitHub Pages, Vercel, or Netlify and open the live link in an incognito phone tab to verify speed and images.',
+      'If your default URL is long, connect a custom domain (like .com or .ng) or create a clean short redirect link.',
+      'Add your live URL to Firebase/OAuth authorized domains if your site includes login, then run a final end-to-end test.',
+    ],
+    exercise:
+      'Share your live link with yourself on WhatsApp to check the preview title, description, and mobile loading speed.',
+    proTip:
+      'Always test a newly deployed site using mobile data (4G), not just Wi-Fi, to catch heavy images immediately.',
+    prompts: [
+      {
+        title: 'SEO & WhatsApp Preview Tags',
+        prompt:
+          'Write an SEO-ready HTML <title> (under 60 characters), meta description (under 155 characters), og:title, and og:description for [website name & offer] so the preview card looks trustworthy and clear when shared on WhatsApp, Instagram, and Google.',
+      },
+      {
+        title: 'Pre-Launch Website QA Checklist',
+        prompt:
+          'Create a concise 12-point pre-launch checklist for a small business website covering mobile layout, broken links, contact/payment buttons, WhatsApp preview tags, loading speed, image sharpness, and spelling checks. Format it as simple yes/no items I can verify in 10 minutes.',
+      },
+    ],
+  },
+  // --- Course 8: Graphic Design & Brand Kits with AI ---
+  'gd-1': {
+    goal: 'Build a consistent visual brand kit (colors, fonts, mood, and icon style) so every post looks professionally designed.',
+    steps: [
+      'Pick 3 personality words for the brand (e.g., bold, clean, warm) before generating any graphics.',
+      'Lock 1 dominant color (60%), 1 neutral surface (30%), and 1 sharp accent color (10%) with exact hex codes.',
+      'Select 1 headline font and 1 clean body font—never mix more than 2 font families on a flyer or post.',
+      'Save the colors, fonts, and logo spacing on a single 1-page Canva/Figma reference sheet for every future design.',
+    ],
+    exercise:
+      'Create a 1-page mini brand kit for a fictional bakery, salon, or tech brand using the prompt below.',
+    proTip:
+      'Consistency beats complexity: using the same 2 fonts and 3 colors across 10 posts makes a brand look expensive.',
+    prompts: [
+      {
+        title: 'Mini Brand Identity Brief',
+        prompt:
+          'Act as a brand identity director. Build a complete starter brand kit for a [business type] targeting [audience]. Include: 3 brand personality traits, exact 60-30-10 color palette with hex codes, 1 display font + 1 body font pairing (Google/Canva fonts), visual photography mood, and 3 graphic "do nots" to keep the brand consistent.',
+      },
+      {
+        title: 'Brand Voice & Visual Moodboard Guide',
+        prompt:
+          'Translate the brand personality words "[word 1], [word 2], [word 3]" into concrete visual art-direction cues for AI image generation: lighting style, background textures, prop materials, composition angles, and color temperature.',
+      },
+    ],
+  },
+  'gd-2': {
+    goal: 'Generate clean flyer backgrounds, icons, and textured assets with deliberate blank space for crisp typography.',
+    steps: [
+      'Tell the image generator explicitly where to leave clean negative space (e.g., "empty dark slate upper half for headline").',
+      'Prompt for zero baked-in text so you can add sharp, perfectly spelled headlines and prices afterward in Canva or Figma.',
+      'Match the background tone to your text color: dark rich backgrounds for white text, soft bright surfaces for dark text.',
+      'Generate 3 variations at the exact aspect ratio you need (4:5 for Instagram, 9:16 for Status/Reels, 16:9 for banners).',
+    ],
+    exercise:
+      'Generate a clean 4:5 promotional background with clear blank space on the left for your event or sale headline.',
+    proTip:
+      'Adding "generous uncluttered negative space, no text, no logos, no watermarks" cuts editing time in half.',
+    prompts: [
+      {
+        title: 'Event & Promo Flyer Backdrop',
+        prompt:
+          'Editorial graphic background for a [event/sale type] flyer, deep [color 1] and subtle [color 2] architectural light gradient, minimal geometric glass accent on the right third, generous clean uncluttered empty space on the left two-thirds for headline typography, studio lighting, 4:5 vertical aspect ratio, no text, no logos, no watermarks.',
+      },
+      {
+        title: 'Minimal Product Launch Poster Base',
+        prompt:
+          'Clean commercial poster backdrop featuring [subject/product cue] positioned neatly in the lower center resting on [surface material], soft top-down diffused light, wide calm neutral upper half completely empty for bold title text, matte editorial finish, 4:5 aspect ratio, no typography.',
+      },
+    ],
+  },
+  'gd-3': {
+    goal: 'Design high-converting Instagram carousels, WhatsApp Status flyers, and sale banners with clean visual hierarchy.',
+    steps: [
+      'Limit each slide or flyer to 1 main message: one bold headline, one short supporting line, and one clear action.',
+      'Keep key text and prices inside the middle safe zone so WhatsApp/Instagram profile overlays never cover them.',
+      'Use size and weight contrast—make headlines at least 2.5x larger than body text—so readers know where to look first.',
+      'Align every text box, logo, and button to a strict left or center grid with generous breathing room along the edges.',
+    ],
+    exercise:
+      'Plan a 5-slide Instagram educational carousel using the hook-to-CTA prompt below and lay it out cleanly in Canva.',
+    proTip:
+      'If a flyer feels crowded, delete 30% of the words rather than shrinking the font size.',
+    prompts: [
+      {
+        title: '5-Slide Instagram Carousel Copy & Layout',
+        prompt:
+          'Write a sharp 5-slide Instagram/LinkedIn carousel teaching [topic] to [audience]. Slide 1: scroll-stopping headline (max 7 words). Slides 2–4: one clear tip per slide (max 22 words each) plus a simple visual layout suggestion. Slide 5: clear CTA to [save/DM/visit link]. Plain direct language.',
+      },
+      {
+        title: 'WhatsApp Status Sale Flyer Text',
+        prompt:
+          'Condense this promo offer into punchy text for a vertical 9:16 WhatsApp Status graphic: [paste offer details]. Output strictly: Headline (max 5 words), Price line, 2 short bullet benefits (max 4 words each), Deadline/Stock note, and 1-line WhatsApp contact CTA.',
+      },
+    ],
+  },
+  'gd-4': {
+    goal: 'Deliver polished logo concepts, social templates, and print-ready files cleanly to paying design clients.',
+    steps: [
+      'Use AI strictly for fast moodboards and rough shape concepts—rebuild final client logos as clean editable vectors (Canva/Figma/SVG).',
+      'Export social posts as crisp PNGs at exact platform sizes (1080×1350 for 4:5 feed, 1080×1920 for 9:16 stories).',
+      'Package print flyers as PDF Print with 3mm bleed margins and confirm readability from arm’s length on your screen.',
+      'Include a 1-page delivery note listing hex codes, fonts used, and shareable editable Canva template links.',
+    ],
+    exercise:
+      'Build a reusable client handoff checklist covering PNG, SVG/vector logo, color hex codes, and print PDF exports.',
+    proTip:
+      'Giving clients 3 editable Canva templates alongside your finished flyers makes recurring retainers effortless to close.',
+    prompts: [
+      {
+        title: 'Minimal Geometric Logo Concept Prompt',
+        prompt:
+          'Flat minimalist geometric brand mark concept for [brand name] in the [industry] space, simple balanced monochrome vector silhouette on pure white background, clean bold lines suitable for small app icons and business cards, modern timeless design, no gradients, no mockups, no text.',
+      },
+      {
+        title: 'Client Brand Kit Handoff Message',
+        prompt:
+          'Write a polite, professional WhatsApp/email delivery message handing over a finished graphic design package (logo files, color codes, fonts, and 5 social templates). Include quick instructions on how to open the Canva link and confirm final sign-off.',
+      },
+    ],
+  },
+  // --- Course 9: Realistic AI Photography & Portraits ---
+  'rp-1': {
+    goal: 'Replace fake, glossy "AI skin" looks with believable camera lenses, film textures, and authentic lighting.',
+    steps: [
+      'Ban buzzwords like "photorealistic", "8K", "hyperdetailed", and "masterpiece"—they often push images toward plastic CGI.',
+      'Describe real camera optics instead: 35mm street documentary, 50mm natural eye-level, or 85mm shallow portrait blur.',
+      'Mention subtle human realism cues: natural skin pores, tiny flyaway hairs, candid fabric creases, and genuine eye catchlights.',
+      'Ground the scene in an authentic light source (window daylight, golden-hour sun, or overcast sky) with matching shadow softness.',
+    ],
+    exercise:
+      'Take one portrait prompt you wrote before, remove all buzzwords, and upgrade it with lens + natural light + skin texture cues.',
+    proTip:
+      'Overcast daylight and side window lighting are the two fastest secrets to portraits that look genuinely photographed.',
+    prompts: [
+      {
+        title: 'Natural Editorial Headshot Formula',
+        prompt:
+          'Candid editorial portrait photograph of a [subject description, age, attire] standing beside a large sunlit office window, soft diffused directional daylight, natural skin texture with visible pores and subtle smile lines, slight flyaway hairs, shot on 85mm f/2.0 lens, shallow depth of field, muted neutral background, authentic Leica color grading, no airbrushing, no text.',
+      },
+      {
+        title: '35mm Documentary Street Portrait',
+        prompt:
+          'Authentic 35mm documentary photograph of [subject] walking casually through a bustling [location/city street] during late afternoon golden hour, natural candid expression mid-stride, authentic fabric folds, warm rim sunlight casting long sidewalk shadows, subtle film grain, natural unedited camera look, no staged posing.',
+      },
+    ],
+  },
+  'rp-2': {
+    goal: 'Direct distinct studio, lifestyle, fashion, and black-and-white portrait styles reliably on demand.',
+    steps: [
+      'Keep your subject description constant and swap only three blocks: Lighting Setup, Environment, and Color Grade.',
+      'Pair dark dramatic moods with single-side key light (Rembrandt lighting) and deep matte charcoal backdrops.',
+      'Pair luxury editorial fashion with clean concrete or warm limestone sets, subtle rim light, and crisp tailoring details.',
+      'Save one tested recipe card per style (Corporate, Fashion, Street, B&W) so clients can pick directly from your lookbook.',
+    ],
+    exercise:
+      'Run the same subject through 3 distinct lighting styles (soft window, Rembrandt moody, and high-key studio) and compare.',
+    proTip:
+      'For classic black-and-white portraits, prompt explicitly for "silver gelatin monochrome, rich midtone contrast, subtle grain".',
+    prompts: [
+      {
+        title: 'Moody Studio Black & White Portrait',
+        prompt:
+          'Timeless black and white studio portrait of [subject] against a textured dark slate backdrop, single diffused side key light creating gentle Rembrandt shadow on cheek, crisp catchlights in eyes, authentic skin grain and beard/hair detail, medium format film photography, rich tonal blacks and soft highlights, no glossy retouching.',
+      },
+      {
+        title: 'Corporate Executive Profile Shot',
+        prompt:
+          'Modern editorial executive portrait of [subject] wearing [tailored outfit], photographed in a bright minimalist architectural lobby with warm oak slats and soft glass reflections, natural approachable smile, eye-level 50mm lens, clean sharp focus on eyes, gentle blurred background, natural corporate tone.',
+      },
+    ],
+  },
+  'rp-3': {
+    goal: 'Create realistic African & global lifestyle, fashion, travel, and cultural photography without stereotypes.',
+    steps: [
+      'Name specific real fabrics, settings, and lighting accurately (e.g., hand-woven aso-oke, crisp linen shirt, warm Lagos afternoon sun).',
+      'Specify natural undertones and realistic skin sheen under warm sunlight instead of flat neutral studio flashes.',
+      'Choose culturally grounded locations (modern cafe, coastal balcony, architectural courtyard) with natural background extras out of focus.',
+      'Review finished photos carefully to confirm jewelry, hands, traditional patterns, and background signage look natural and respectful.',
+    ],
+    exercise:
+      'Build 2 realistic lifestyle brand photos combining real fabrics, warm golden sunlight, and authentic local architecture.',
+    proTip:
+      'Specifying rich warm skin undertones illuminated by natural golden hour sun produces extraordinarily lifelike highlights.',
+    prompts: [
+      {
+        title: 'High-Fashion Cultural Editorial',
+        prompt:
+          'Editorial fashion magazine photograph of a stylish [man/woman] wearing [tailored modern outfit or traditional fabric detail], standing in a warm sunlit terracotta courtyard with soft arched shadows, golden hour side light accentuating rich natural skin undertones and crisp fabric weave, 50mm lens, calm confident posture, authentic analog magazine tone.',
+      },
+      {
+        title: 'Authentic Lifestyle Brand Scene',
+        prompt:
+          'Natural lifestyle photograph of [subject] enjoying morning coffee at a contemporary sunlit cafe terrace with tropical greenery in soft bokeh, wearing casual cream linen, natural candid laugh looking slightly off-camera, warm natural daylight, authentic film tones, 35mm documentary camera feel, no watermarks.',
+      },
+    ],
+  },
+  'rp-4': {
+    goal: 'Audit, upscale, and touch up realistic portraits cleanly so they stand up to full-screen inspection.',
+    steps: [
+      'Inspect every photo at 100% zoom in this exact order: eyes & gaze, hands/fingers, ears/jewelry, teeth, and background straight lines.',
+      'Spot-fix minor flaws using inpainting or object-remove tools rather than discarding a great lighting/expression shot.',
+      'Apply a gentle touch of real grain, light sharpening, and balanced shadows in Lightroom Mobile or Snapseed so everything feels cohesive.',
+      'Export high-resolution JPEGs (90–95% quality) sized properly for Instagram portraits (1080×1350) or client print framing.',
+    ],
+    exercise:
+      'Pick your favorite AI portrait, run the 5-point realism audit, and add a subtle cohesive color grade in Lightroom Mobile.',
+    proTip:
+      'Adding just +4 to +8 film grain in Snapseed or Lightroom immediately hides faint AI smoothness and looks authentically shot.',
+    prompts: [
+      {
+        title: 'Realism Defect Diagnostic Prompt',
+        prompt:
+          'Review this image carefully as a senior photo retoucher. List any subtle giveaways that it is AI-generated—check eye symmetry, skin texture, finger joints, cloth folds, shadow direction, and background straight lines. Suggest 2 targeted prompt edits or mobile retouch fixes.',
+      },
+      {
+        title: 'Cohesive Color-Grading Recipe',
+        prompt:
+          'Give me exact mobile Lightroom/Snapseed slider adjustments (Exposure, Contrast, Highlights, Shadows, Temperature, Vibrance, Clarity, Grain) to grade a series of AI portraits into one matching [warm editorial / moody cinematic / crisp bright] photography portfolio.',
+      },
+    ],
+  },
+  // --- Course 10: Content Systems, Reels & AI Automation ---
+  'auto-1': {
+    goal: 'Plan 30 days of useful, audience-growing content in one calm 60-minute weekly batch session.',
+    steps: [
+      'Define 3 core content pillars: Teach (quick tips), Show (behind-the-scenes / before-and-after), and Offer (clear product/service CTA).',
+      'Ask AI for 30 concrete post ideas mapped evenly across those 3 pillars tailored to questions real buyers ask.',
+      'Eliminate vague motivational quotes—replace them with specific problems, checklists, and honest proof.',
+      'Slot each idea into a simple Google Sheet or Notion table with Status, Format (Reel/Carousel/Post), Hook, and CTA link.',
+    ],
+    exercise:
+      'Generate your next 14 days of balanced Teach / Show / Offer posts using the content calendar prompt below.',
+    proTip:
+      'A 14-day calendar you actually publish every day beats a 90-day spreadsheet sitting untouched.',
+    prompts: [
+      {
+        title: '30-Day Balanced Content Calendar',
+        prompt:
+          'Build a 30-day social media content calendar for [brand/niche] serving [target audience]. Alternate evenly across 3 pillars: Teach (practical how-tos), Show (process/demos/results), and Offer (direct CTA to [WhatsApp/website]). Format as a clean table with Day, Pillar, Format (Reel/Carousel/Photo), Opening Hook (max 8 words), and CTA. Zero generic filler.',
+      },
+      {
+        title: 'FAQ-to-Content Idea Extractor',
+        prompt:
+          'Here are 5 questions customers constantly ask me on WhatsApp/DMs: [paste questions]. Turn each question into 2 short educational Reel hooks and 1 carousel title designed to address buyer hesitation honestly and build trust.',
+      },
+    ],
+  },
+  'auto-2': {
+    goal: 'Turn one long idea, script, or lesson into 7 ready-to-post formats across Instagram, TikTok, WhatsApp, and YouTube.',
+    steps: [
+      'Start with one high-value "anchor piece" each week (e.g., a 60-second tutorial, voice note, or written guide).',
+      'Extract 1 short Reel script, 1 5-slide carousel, 1 punchy text post, 2 WhatsApp Status teasers, and 1 broadcast note.',
+      'Adjust the hook length and CTA natively for each platform rather than pasting identical walls of text everywhere.',
+      'Batch-create visual templates once per month so repurposing takes 20 minutes per week instead of daily scrambling.',
+    ],
+    exercise:
+      'Paste one lesson or post you already wrote into the repurposing prompt below to generate a full week of platform-ready drafts.',
+    proTip:
+      'Consistent creators rarely invent 7 new ideas a day—they express 1 sharp idea clearly in 5 different ways.',
+    prompts: [
+      {
+        title: '1-to-7 Content Repurposing Engine',
+        prompt:
+          'Repurpose the following core idea into 7 platform-ready pieces: [paste core idea/notes]. Output: 1 short 30s Reel script, 1 5-slide Instagram carousel outline, 1 crisp LinkedIn/X post, 1 WhatsApp Status sequence (3 short frames), 1 short newsletter tip, 1 direct offer caption, and 1 poll/question to spark comments. Natural human tone.',
+      },
+      {
+        title: 'Hook Variant Stress-Tester',
+        prompt:
+          'Give me 6 different opening hooks for a short video teaching [topic]: 2 curiosity hooks, 2 clear "how-to" hooks, and 2 relatable problem hooks. Keep each under 10 words and ban clickbait clichés.',
+      },
+    ],
+  },
+  'auto-3': {
+    goal: 'Connect forms, Google Sheets, and AI drafts using beginner-friendly automation with safe human review pauses.',
+    steps: [
+      'Map a boring 4-step workflow on paper first (Trigger → Process → Save Draft → Notify Me).',
+      'Build the flow in Make.com or Zapier starting with a free trigger like "New Google Form response" or "New row in Sheet".',
+      'Send that input to a structured AI prompt to generate a clean draft summary, caption, or polite client reply.',
+      'Always route AI output into a Draft folder, Sheet row, or email preview first—never auto-publish blindly to paying clients.',
+    ],
+    exercise:
+      'Sketch one 4-step inquiry-to-draft automation (Form → Sheet → AI Reply Draft → Your Email/WhatsApp alert) before building it.',
+    proTip:
+      'Automate the first 80% (gathering info and drafting); keep the final 20% (human approval & personal send) to protect quality.',
+    prompts: [
+      {
+        title: 'Make.com / Zapier Workflow Blueprint',
+        prompt:
+          'Design a simple no-code automation in Make.com (free tier friendly) to handle [describe manual task, e.g., new client inquiry form → save to Google Sheet → draft personalized reply]. Give me the exact module sequence, data fields to pass between modules, the prompt to place in the AI step, and where to insert a human review pause.',
+      },
+      {
+        title: 'Client Intake Form Builder',
+        prompt:
+          'Create a short 6-question client onboarding form for a freelancer offering [AI visuals / websites / video editing]. Keep every question easy to answer on a phone in under 2 minutes while capturing deadline, budget range, references, and contact WhatsApp.',
+      },
+    ],
+  },
+  'auto-4': {
+    goal: 'Track the simple metrics that actually bring sales and optimize your offers every 30 days.',
+    steps: [
+      'Ignore vanity totals—track strictly 4 numbers monthly: Profile Visits, Link Clicks, WhatsApp/DM Inquiries, and Paid Orders.',
+      'Highlight your top 3 posts that drove real messages or clicks, and note what hook, topic, and format they shared.',
+      'Turn common drop-off points into fixes (e.g., high clicks but low messages → simplify pricing/offer clarity on the landing page).',
+      'Double down on your top-performing format for the next 30 days while testing just one new improvement at a time.',
+    ],
+    exercise:
+      'Fill in last month’s 4 numbers inside the review prompt below to get 3 focused growth actions for next month.',
+    proTip:
+      'A tiny honest weekly tracker in Google Sheets reveals more about your business than hours guessing what "the algorithm" likes.',
+    prompts: [
+      {
+        title: 'Monthly Growth & Offer Review',
+        prompt:
+          'Act as a pragmatic digital business strategist. Analyze my last 30 days of results: Views [X], Website/Link clicks [X], WhatsApp/DM inquiries [X], Paid orders [X], Top 3 posts [paste titles]. Pinpoint the single biggest bottleneck and give me 3 specific, realistic actions to increase paid orders next month without paid ads.',
+      },
+      {
+        title: 'A/B Test Idea Generator',
+        prompt:
+          'My offer is [product/service at price] promoted via [Instagram/WhatsApp/website]. Propose 3 simple low-effort A/B tests I can run over the next 2 weeks (e.g., headline, hook style, CTA phrasing, or proof placement) and explain clearly how to measure which winner performed better.',
+      },
+    ],
+  },
 };
