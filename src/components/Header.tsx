@@ -22,6 +22,8 @@ interface HeaderProps {
   signedInUser: string | null;
   isAdmin: boolean;
   onOpenAdmin: () => void;
+  activeView: 'academy' | 'game';
+  onSelectView: (view: 'academy' | 'game') => void;
 }
 
 const NAV_LINKS = [
@@ -43,6 +45,8 @@ export function Header({
   signedInUser,
   isAdmin,
   onOpenAdmin,
+  activeView,
+  onSelectView,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -80,11 +84,23 @@ export function Header({
               <a
                 key={link.href}
                 href={link.href}
+                onClick={() => onSelectView('academy')}
                 className="whitespace-nowrap shrink-0 text-slate-600 underline-offset-8 hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-white transition-colors"
               >
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => onSelectView(activeView === 'game' ? 'academy' : 'game')}
+              className={`whitespace-nowrap shrink-0 underline-offset-8 transition-colors ${
+                activeView === 'game'
+                  ? 'font-semibold text-amber-600 underline dark:text-amber-400'
+                  : 'font-semibold text-amber-600 hover:text-amber-500 hover:underline dark:text-amber-400 dark:hover:text-amber-300'
+              }`}
+            >
+              Play Game
+            </button>
           </nav>
         </div>
 
@@ -183,12 +199,25 @@ export function Header({
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  onSelectView('academy');
+                  setMobileOpen(false);
+                }}
                 className="py-2.5 text-sm font-medium text-slate-700 border-b border-slate-100 dark:border-slate-700/60 dark:text-slate-200 last:border-b-0"
               >
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                onSelectView('game');
+                setMobileOpen(false);
+              }}
+              className="py-2.5 text-left text-sm font-semibold text-amber-600 border-b border-slate-100 dark:border-slate-700/60 dark:text-amber-400"
+            >
+              Play Game — Aba Hustle
+            </button>
           </nav>
 
           {isAdmin && (

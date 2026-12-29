@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AbaCityGame } from './components/AbaCityGame';
 import { AboutSection } from './components/AboutSection';
 import { AdminPanelModal } from './components/AdminPanelModal';
 import { CoursesSection } from './components/CoursesSection';
@@ -59,6 +60,7 @@ export default function App() {
   const [signInOpen, setSignInOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
   const [previewCourse, setPreviewCourse] = useState<Course | null>(null);
+  const [activeView, setActiveView] = useState<'academy' | 'game'>('academy');
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -102,32 +104,52 @@ export default function App() {
         signedInUser={signedInLabel}
         isAdmin={isAdmin}
         onOpenAdmin={() => setAdminOpen(true)}
+        activeView={activeView}
+        onSelectView={(view) => {
+          setActiveView(view);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
 
-      <main>
-        <Hero onWatchDemo={() => setDemoOpen(true)} />
-        <OfferingsSection />
-        <CoursesSection
-          searchQuery={searchQuery}
-          onClearSearch={() => setSearchQuery('')}
-          cartIds={cartIds}
-          onToggleCart={toggleCart}
-          onPreviewCourse={(course) => setPreviewCourse(course)}
-          onOpenPayment={() => setCartOpen(true)}
-          hasAccess={hasAccess}
-          hasPendingPayment={hasPendingPayment}
-          completedLessons={completedLessons}
-        />
-        <VisualShowcaseSection />
-        <ResourcesSection />
-        <PromptVaultSection
-          hasAccess={hasAccess}
-          onOpenPayment={() => setCartOpen(true)}
-        />
-        <InstructorsSection />
-        <AboutSection />
-        <FAQSection />
-      </main>
+      {activeView === 'game' ? (
+        <main>
+          <AbaCityGame
+            hasAccess={hasAccess}
+            hasPendingPayment={hasPendingPayment}
+            onBackToAcademy={() => {
+              setActiveView('academy');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenSignIn={() => setSignInOpen(true)}
+            onOpenPayment={() => setCartOpen(true)}
+          />
+        </main>
+      ) : (
+        <main>
+          <Hero onWatchDemo={() => setDemoOpen(true)} />
+          <OfferingsSection />
+          <CoursesSection
+            searchQuery={searchQuery}
+            onClearSearch={() => setSearchQuery('')}
+            cartIds={cartIds}
+            onToggleCart={toggleCart}
+            onPreviewCourse={(course) => setPreviewCourse(course)}
+            onOpenPayment={() => setCartOpen(true)}
+            hasAccess={hasAccess}
+            hasPendingPayment={hasPendingPayment}
+            completedLessons={completedLessons}
+          />
+          <VisualShowcaseSection />
+          <ResourcesSection />
+          <PromptVaultSection
+            hasAccess={hasAccess}
+            onOpenPayment={() => setCartOpen(true)}
+          />
+          <InstructorsSection />
+          <AboutSection />
+          <FAQSection />
+        </main>
+      )}
 
       <Footer />
 
