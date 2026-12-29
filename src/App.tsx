@@ -114,14 +114,10 @@ export default function App() {
       {activeView === 'game' ? (
         <main>
           <AbaCityGame
-            hasAccess={hasAccess}
-            hasPendingPayment={hasPendingPayment}
             onBackToAcademy={() => {
               setActiveView('academy');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            onOpenSignIn={() => setSignInOpen(true)}
-            onOpenPayment={() => setCartOpen(true)}
           />
         </main>
       ) : (
