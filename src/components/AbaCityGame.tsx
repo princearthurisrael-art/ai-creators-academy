@@ -1,39 +1,19 @@
 import { useEffect, useState } from 'react';
 import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  limit,
-  query,
-  serverTimestamp,
-  setDoc,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
-import {
   ArrowLeft,
   Award,
   Briefcase,
   Building2,
-  Check,
   CheckCircle2,
   Coffee,
-  Copy,
   Landmark,
-  Lock,
   Map as MapIcon,
-  MessageCircle,
-  RefreshCw,
-  ShieldCheck,
   Trophy,
-  Upload,
   Volume2,
   VolumeX,
   Zap,
 } from 'lucide-react';
 import abaCityBannerImg from '../assets/images/aba_city_hero_banner_1798560891987.jpg';
-import { PAYMENT_INFO } from '../data/academyData';
 import {
   ABA_JOBS,
   AbaDistrict,
@@ -47,30 +27,15 @@ import {
   getUpgradePayBonus,
   playGameTone,
 } from '../data/abaGameData';
-import { useAuth } from '../context/AuthContext';
-import { BLUEPRINT_LIMITS, db, isQuotaError } from '../firebase';
+import { BLUEPRINT_LIMITS } from '../firebase';
 import { AbaCityMapCanvas } from './AbaCityMapCanvas';
 import { FootballMiniGame } from './FootballMiniGame';
 import { SafeImage } from './SafeImage';
 
 const STORAGE_GAME_KEY = 'aca_aba_city_save_v1';
 
-interface LeaderboardRow {
-  uid: string;
-  playerName: string;
-  careerTitle: string;
-  cash: number;
-  reputation: number;
-  goalsScored: number;
-  day: number;
-}
-
 interface AbaCityGameProps {
-  hasAccess: boolean;
-  hasPendingPayment: boolean;
   onBackToAcademy: () => void;
-  onOpenSignIn: () => void;
-  onOpenPayment: () => void;
 }
 
 function loadSavedGame(): AbaGameSave {
@@ -94,28 +59,12 @@ function loadSavedGame(): AbaGameSave {
   }
 }
 
-export function AbaCityGame({
-  hasAccess,
-  hasPendingPayment,
-  onBackToAcademy,
-  onOpenSignIn,
-  onOpenPayment,
-}: AbaCityGameProps) {
-  const { user, profile } = useAuth();
+export function AbaCityGame({ onBackToAcademy }: AbaCityGameProps) {
   const [save, setSave] = useState<AbaGameSave>(loadSavedGame);
   const [screen, setScreen] = useState<'title' | 'play'>('title');
   const [district, setDistrict] = useState<AbaDistrict | 'map'>('map');
   const [soundMuted, setSoundMuted] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [nameInput, setNameInput] = useState(save.playerName);
-  const [copiedAcct, setCopiedAcct] = useState(false);
-
-  // Leaderboard state
-  const [boardRows, setBoardRows] = useState<LeaderboardRow[]>([]);
-  const [boardLoading, setBoardLoading] = useState(false);
-  const [boardError, setBoardError] = useState<string | null>(null);
-  const [syncingScore, setSyncingScore] = useState(false);
-  const [syncStatus, setSyncStatus] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -124,16 +73,6 @@ export function AbaCityGame({
       // Ignore storage errors
     }
   }, [save]);
-
-  useEffect(() => {
-    if (user && save.playerName === INITIAL_GAME_SAVE.playerName) {
-      const preferred = (profile?.displayName || user.displayName || '').trim().slice(0, BLUEPRINT_LIMITS.PLAYER_NAME_MAX);
-      if (preferred.length >= BLUEPRINT_LIMITS.PLAYER_NAME_MIN) {
-        setNameInput(preferred);
-        setSave((prev) => ({ ...prev, playerName: preferred }));
-      }
-    }
-  }, [user, profile?.displayName, save.playerName]);
 
   const showNotice = (msg: string) => {
     setToast(msg);
@@ -147,76 +86,9 @@ export function AbaCityGame({
   const currentJob = getJobById(save.jobId);
   const todayEvent = getEventForDay(save.day);
   const upgradePayBonus = getUpgradePayBonus(save.ownedUpgrades);
-  const proWorkMultiplier = hasAccess ? 1.25 : 1.0;
-  const proGoalBonus = hasAccess ? 5000 : 0;
   const effectiveShiftPay = Math.round(
-    (currentJob.payPerShift + upgradePayBonus) * todayEvent.workMultiplier * proWorkMultiplier
+    (currentJob.payPerShift + upgradePayBonus) * todayEvent.workMultiplier
   );
-
-  const handleCopyAccount = async () => {
-    try {
-      await navigator.clipboard.writeText(PAYMENT_INFO.accountNumber);
-    } catch {
-      // Ignore clipboard failures
-    }
-    setCopiedAcct(true);
-    setTimeout(() => setCopiedAcct(false), 1800);
-  };
-
-  const fetchLeaderboard = async () => {
-    setBoardLoading(true);
-    setBoardError(null);
-    try {
-      const q = query(
-        collection(db, 'abaLeaderboard'),
-        where('isPublic', '==', true),
-        limit(50)
-      );
-      const snap = await getDocs(q);
-      const rows: LeaderboardRow[] = snap.docs
-        .map((d) => {
-          const data = d.data();
-          return {
-            uid: String(data.uid || d.id),
-            playerName: String(data.playerName || 'Player'),
-            careerTitle: String(data.careerTitle || 'Apprentice'),
-            cash: Number(data.cash || 0),
-            reputation: Number(data.reputation || 0),
-            goalsScored: Number(data.goalsScored || 0),
-            day: Number(data.day || 1),
-          };
-        })
-        .sort((a, b) => b.cash - a.cash)
-        .slice(0, 25);
-      setBoardRows(rows);
-    } catch (error) {
-      if (isQuotaError(error)) {
-        setBoardError('Daily leaderboard limit reached. Your score stays safely saved on this device.');
-      } else {
-        setBoardError('Could not load live rankings right now. Check your connection and retry.');
-      }
-    } finally {
-      setBoardLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (screen === 'play' && district === 'leaderboard') {
-      void fetchLeaderboard();
-    }
-  }, [screen, district]);
-
-  const handleSaveName = () => {
-    const clean = nameInput
-      .trim()
-      .slice(0, BLUEPRINT_LIMITS.PLAYER_NAME_MAX);
-    if (clean.length < BLUEPRINT_LIMITS.PLAYER_NAME_MIN) {
-      showNotice('Enter a nickname with at least 2 letters.');
-      return;
-    }
-    setSave((prev) => ({ ...prev, playerName: clean }));
-    showNotice(`Player name updated to ${clean}`);
-  };
 
   const handleWorkShift = () => {
     if (save.energy < currentJob.energyCost) {
@@ -389,83 +261,8 @@ export function AbaCityGame({
     showNotice(`Good morning! Day ${save.day + 1} started — Energy 100%.`);
   };
 
-  const handleSyncToLeaderboard = async () => {
-    if (!user) {
-      onOpenSignIn();
-      return;
-    }
-    if (!hasAccess) {
-      setSyncStatus(
-        `Unlock the ${PAYMENT_INFO.formattedAmount} City Pass (OPay ${PAYMENT_INFO.accountNumber}) to post scores on the live leaderboard.`
-      );
-      return;
-    }
-    if (!user.emailVerified) {
-      setSyncStatus('Please verify your email address first before posting to the live leaderboard.');
-      return;
-    }
-
-    const cleanName = (nameInput.trim() || save.playerName || 'Enyimba Player')
-      .slice(0, BLUEPRINT_LIMITS.PLAYER_NAME_MAX);
-    if (cleanName.length < BLUEPRINT_LIMITS.PLAYER_NAME_MIN) {
-      setSyncStatus('Player nickname must be at least 2 characters.');
-      return;
-    }
-
-    const safeCareer = currentJob.title.slice(0, BLUEPRINT_LIMITS.CAREER_TITLE_MAX);
-    const safeCash = Math.min(BLUEPRINT_LIMITS.GAME_CASH_MAX, Math.max(0, Math.round(save.cash)));
-    const safeRep = Math.min(BLUEPRINT_LIMITS.GAME_REP_MAX, Math.max(0, Math.round(save.reputation)));
-    const safeGoals = Math.min(BLUEPRINT_LIMITS.GAME_GOALS_MAX, Math.max(0, Math.round(save.goalsScored)));
-    const safeDay = Math.min(BLUEPRINT_LIMITS.GAME_DAY_MAX, Math.max(1, Math.round(save.day)));
-
-    setSyncingScore(true);
-    setSyncStatus(null);
-    try {
-      const ref = doc(db, 'abaLeaderboard', user.uid);
-      const existingSnap = await getDoc(ref);
-      if (existingSnap.exists()) {
-        await updateDoc(ref, {
-          playerName: cleanName,
-          careerTitle: safeCareer,
-          cash: safeCash,
-          reputation: safeRep,
-          goalsScored: safeGoals,
-          day: safeDay,
-          isPublic: true,
-          updatedAt: serverTimestamp(),
-        });
-      } else {
-        await setDoc(ref, {
-          uid: user.uid,
-          playerName: cleanName,
-          careerTitle: safeCareer,
-          cash: safeCash,
-          reputation: safeRep,
-          goalsScored: safeGoals,
-          day: safeDay,
-          isPublic: true,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-      }
-      setSave((prev) => ({ ...prev, playerName: cleanName }));
-      setSyncStatus('Score saved to the live Aba leaderboard!');
-      playGameTone('promote', soundMuted);
-      await fetchLeaderboard();
-    } catch (error) {
-      if (isQuotaError(error)) {
-        setSyncStatus('Leaderboard daily write limit reached. Try again tomorrow.');
-      } else {
-        setSyncStatus('Could not save score right now. Check your connection and email verification.');
-      }
-    } finally {
-      setSyncingScore(false);
-    }
-  };
-
   const handleResetGame = () => {
     setSave(INITIAL_GAME_SAVE);
-    setNameInput(INITIAL_GAME_SAVE.playerName);
     showNotice('Started a fresh Aba City run.');
   };
 
@@ -475,7 +272,7 @@ export function AbaCityGame({
     { id: 'stadium', label: 'Stadium', icon: Trophy },
     { id: 'government', label: "Gov't Office", icon: Landmark },
     { id: 'rest', label: 'Rest & Day', icon: Coffee },
-    { id: 'leaderboard', label: 'Rankings', icon: Award },
+    { id: 'leaderboard', label: 'My Records', icon: Award },
   ];
 
   return (
@@ -492,7 +289,7 @@ export function AbaCityGame({
             Back to Academy
           </button>
           <span className="hidden text-xs text-slate-500 sm:inline dark:text-slate-400">
-            Free Aba city game · In-game ₦ points only (not real cash)
+            Local practice mode · Free game · Non-cash points
           </span>
           <button
             type="button"
@@ -519,15 +316,14 @@ export function AbaCityGame({
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-transparent" />
                 <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10">
                   <p className="text-xs font-semibold tracking-wide text-amber-300 sm:text-sm">
-                    Enyimba City Competition Game
+                    Free-Entry City Game
                   </p>
                   <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
                     Aba Hustle
                   </h1>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
-                    Work at Ariaria Market &amp; Osisioma Industrial Area, play football penalty
-                    shootouts at Enyimba Stadium, meet the Government Office for permits &amp;
-                    grants, and climb the live Aba leaderboard.
+                    Build your career in Aba, upgrade your workshop, and take penalty shots at
+                    Enyimba Stadium. Your progress is saved on this device.
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-3">
                     <button
@@ -550,7 +346,7 @@ export function AbaCityGame({
                       }}
                       className="h-12 rounded-lg border border-white/35 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition-colors whitespace-nowrap"
                     >
-                      View Live Rankings
+                      View My Records
                     </button>
                   </div>
                 </div>
@@ -578,84 +374,17 @@ export function AbaCityGame({
               </div>
               <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700/70 dark:bg-[#17202F]">
                 <p className="font-display text-base font-bold text-slate-900 dark:text-white">
-                  3. Government &amp; Rankings
+                  3. City Life &amp; Your Progress
                 </p>
                 <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-                  Register your business permit, meet the Mayor, claim SME grants, and compete on
-                  the real leaderboard.
+                  Explore the city and track your best matches and career milestones on this device.
                 </p>
               </div>
             </div>
 
-            {/* Bank Account / ₦2,000 Upgrade Card on Title Screen */}
-            {!hasAccess && (
-              <div className="rounded-2xl border border-amber-500/35 bg-white p-5 shadow-sm dark:border-amber-500/30 dark:bg-[#17202F] sm:p-6">
-                <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold text-amber-600 dark:text-amber-400">
-                      One-Time {PAYMENT_INFO.formattedAmount} Game Upgrade &amp; All-Access Pass
-                    </p>
-                    <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                      Upgrade Aba Hustle — Unlock PRO Perks &amp; Live Rankings
-                    </h2>
-                    <p className="max-w-xl text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                      Get <strong className="text-slate-900 dark:text-white">+25% work shift pay</strong>,{' '}
-                      <strong className="text-slate-900 dark:text-white">+₦5,000 bonus per goal</strong>,{' '}
-                      live leaderboard posting, plus full access to all 10 AI Creator Academy courses.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs font-mono text-slate-800 dark:text-slate-200">
-                      <span>Bank: <strong>{PAYMENT_INFO.bankName}</strong></span>
-                      <span className="inline-flex items-center gap-1.5">
-                        Account: <strong>{PAYMENT_INFO.accountNumber}</strong>
-                        <button
-                          type="button"
-                          onClick={handleCopyAccount}
-                          aria-label="Copy OPay account number"
-                          className="inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2 py-0.5 font-sans text-[11px] font-semibold text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-[#0F1722] dark:text-slate-200"
-                        >
-                          {copiedAcct ? (
-                            <>
-                              <Check className="h-3 w-3 text-emerald-500" />
-                              Copied
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3 w-3" />
-                              Copy
-                            </>
-                          )}
-                        </button>
-                      </span>
-                      <span>Name: <strong>{PAYMENT_INFO.accountName}</strong></span>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col">
-                    <button
-                      type="button"
-                      onClick={onOpenPayment}
-                      className="h-11 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 text-xs font-bold text-white hover:from-violet-500 hover:to-fuchsia-400 whitespace-nowrap"
-                    >
-                      {hasPendingPayment ? 'Check Payment Status' : `I Have Paid ${PAYMENT_INFO.formattedAmount}`}
-                    </button>
-                    <a
-                      href={`https://wa.me/${PAYMENT_INFO.whatsappNumber}?text=${encodeURIComponent(
-                        `Hello, I transferred ${PAYMENT_INFO.formattedAmount} to OPay (${PAYMENT_INFO.accountNumber}) for the Aba Hustle Game Upgrade.`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-4 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-600 dark:bg-[#0F1722] dark:text-slate-200 whitespace-nowrap"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      Send Proof on WhatsApp
-                    </a>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-              All currency inside Aba Hustle is in-game competition points (₦) for entertainment and
-              leaderboard ranking — not real cash payouts.
+            <p className="rounded-xl border border-amber-500/30 bg-amber-50 p-4 text-center text-xs text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+              Free to play · All money-like values are fictional game points, not currency or
+              prizes. This practice version has no online rankings or cash prizes.
             </p>
           </div>
         ) : (
@@ -681,7 +410,7 @@ export function AbaCityGame({
 
               <div className="mt-3.5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="rounded-lg bg-slate-50 px-3.5 py-2.5 dark:bg-[#0F1722]">
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">In-Game Cash</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Game Points</p>
                   <p className="font-mono text-base font-bold text-emerald-700 dark:text-emerald-400 tabular-nums sm:text-lg">
                     {formatNaira(save.cash)}
                   </p>
@@ -862,7 +591,7 @@ export function AbaCityGame({
                       </h4>
                     </div>
                     <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                      Bought with <strong>in-game cash only (not real money)</strong> · Bonus: +{formatNaira(upgradePayBonus)}/shift
+                      Bought with fictional game points only · Bonus: +{formatNaira(upgradePayBonus)} points/shift
                     </p>
                     <div className="mt-4 space-y-3">
                       {CITY_UPGRADES.map((up) => {
@@ -882,7 +611,7 @@ export function AbaCityGame({
                                 </p>
                               </div>
                               <span className="text-right font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums whitespace-nowrap">
-                                {owned ? 'Owned' : `${formatNaira(up.cost)} (game)`}
+                                {owned ? 'Owned' : `${formatNaira(up.cost)} game points`}
                               </span>
                             </div>
                             {!owned && (
@@ -891,7 +620,7 @@ export function AbaCityGame({
                                 onClick={() => handleBuyUpgrade(up.id)}
                                 className="mt-3 h-9 w-full rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 hover:bg-slate-100 dark:border-slate-600 dark:bg-[#17202F] dark:text-white dark:hover:bg-[#1E2A3D] transition-colors"
                               >
-                                Buy with In-Game Cash
+                                Buy with Game Points
                               </button>
                             )}
                           </div>
@@ -907,7 +636,7 @@ export function AbaCityGame({
             {district === 'stadium' && (
               <FootballMiniGame
                 energy={save.energy}
-                footballBonus={todayEvent.footballBonus + proGoalBonus}
+                footballBonus={todayEvent.footballBonus}
                 soundMuted={soundMuted}
                 onCompleteMatch={handleCompleteFootball}
                 onNeedEnergy={() => {
@@ -1051,226 +780,41 @@ export function AbaCityGame({
               </div>
             )}
 
-            {/* District 5: Live Firebase Leaderboard */}
+            {/* Personal Records */}
             {district === 'leaderboard' && (
-              <div className="space-y-4">
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700/70 dark:bg-[#17202F]">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                        Live Aba City Competition Rankings
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                        Only your public nickname and in-game scores are shown — never your email.
+              <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700/70 dark:bg-[#17202F]">
+                <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+                  Personal Records
+                </h3>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                  Saved only on this device. Online rankings are disabled until scores can be
+                  verified fairly.
+                </p>
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {[
+                    { label: 'Best Shootout', value: `${save.bestMatchGoals}/5` },
+                    { label: 'Matches Won', value: save.matchesWon },
+                    { label: 'Total Goals', value: save.goalsScored },
+                    { label: 'City Day Reached', value: save.day },
+                  ].map((record) => (
+                    <div
+                      key={record.label}
+                      className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700/70 dark:bg-[#0F1722]"
+                    >
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{record.label}</p>
+                      <p className="mt-1 font-mono text-2xl font-bold text-slate-900 dark:text-white">
+                        {record.value}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => void fetchLeaderboard()}
-                      disabled={boardLoading}
-                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap"
-                    >
-                      <RefreshCw className={`h-3.5 w-3.5 ${boardLoading ? 'animate-spin' : ''}`} />
-                      Refresh
-                    </button>
-                  </div>
-
-                  {/* Player Nickname + Sync Controls */}
-                  <div className="mt-5 flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center dark:border-slate-700/70 dark:bg-[#0F1722]">
-                    <input
-                      type="text"
-                      value={nameInput}
-                      onChange={(e) => setNameInput(e.target.value)}
-                      maxLength={BLUEPRINT_LIMITS.PLAYER_NAME_MAX}
-                      placeholder="Your player nickname"
-                      aria-label="Player nickname"
-                      className="h-10 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-slate-600 dark:bg-[#17202F] dark:text-white"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleSaveName}
-                      className="h-10 rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-600 dark:bg-[#17202F] dark:text-slate-200 whitespace-nowrap"
-                    >
-                      Set Name
-                    </button>
-                    <button
-                      type="button"
-                      disabled={syncingScore}
-                      onClick={() => void handleSyncToLeaderboard()}
-                      className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 text-xs font-bold text-white hover:from-violet-500 hover:to-fuchsia-400 disabled:opacity-60 whitespace-nowrap"
-                    >
-                      {!user ? (
-                        <>
-                          <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                          Sign In to Compete
-                        </>
-                      ) : !hasAccess ? (
-                        <>
-                          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                          Unlock ({PAYMENT_INFO.formattedAmount})
-                        </>
-                      ) : (
-                        <>
-                          <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                          {syncingScore ? 'Saving...' : 'Post My Score'}
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {syncStatus && (
-                    <p className="mt-3 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                      {syncStatus}
-                    </p>
-                  )}
-
-                  {boardError && (
-                    <p className="mt-4 text-xs font-medium text-amber-600 dark:text-amber-400">
-                      {boardError}
-                    </p>
-                  )}
-
-                  {boardRows.length === 0 && !boardLoading && !boardError ? (
-                    <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
-                      No scores posted yet — be the first Aba Hustler on the leaderboard!
-                    </p>
-                  ) : (
-                    <div className="mt-5 overflow-x-auto">
-                      <table className="w-full min-w-[520px] text-left text-xs">
-                        <thead>
-                          <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                            <th className="py-2.5 pr-3 font-semibold">Rank</th>
-                            <th className="py-2.5 pr-3 font-semibold">Player</th>
-                            <th className="py-2.5 pr-3 font-semibold">Career</th>
-                            <th className="py-2.5 pr-3 font-semibold text-right">Goals</th>
-                            <th className="py-2.5 pr-3 font-semibold text-right">Rep</th>
-                            <th className="py-2.5 font-semibold text-right">In-Game ₦</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-700/60">
-                          {boardRows.map((row, idx) => {
-                            const isMe = user?.uid === row.uid;
-                            return (
-                              <tr
-                                key={row.uid}
-                                className={
-                                  isMe
-                                    ? 'bg-purple-50/70 font-semibold dark:bg-fuchsia-500/10'
-                                    : ''
-                                }
-                              >
-                                <td className="py-3 pr-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">
-                                  #{idx + 1}
-                                </td>
-                                <td className="py-3 pr-3 text-slate-900 dark:text-white">
-                                  {row.playerName} {isMe ? '(You)' : ''}
-                                </td>
-                                <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">
-                                  {row.careerTitle}
-                                </td>
-                                <td className="py-3 pr-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-200">
-                                  {row.goalsScored}
-                                </td>
-                                <td className="py-3 pr-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-200">
-                                  {row.reputation}
-                                </td>
-                                <td className="py-3 text-right font-mono font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
-                                  {formatNaira(row.cash)}
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
+                  ))}
                 </div>
-              </div>
+              </section>
             )}
 
-            {/* Owner OPay Bank Account Upgrade Box / Active VIP Status */}
-            {hasAccess ? (
-              <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-emerald-500/35 bg-emerald-50 p-5 text-center sm:flex-row sm:text-left dark:bg-emerald-500/10">
-                <div className="flex items-center gap-3">
-                  <ShieldCheck className="h-6 w-6 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                  <div>
-                    <p className="font-display text-base font-bold text-slate-900 dark:text-white">
-                      VIP City Pass Active — PRO Perks Unlocked
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
-                      +25% work shift pay, +₦5,000 bonus per penalty goal, live leaderboard posting,
-                      and full access to all 10 Academy courses.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={onBackToAcademy}
-                  className="h-10 shrink-0 rounded-lg bg-emerald-600 px-5 text-xs font-semibold text-white hover:bg-emerald-500 whitespace-nowrap"
-                >
-                  Open Courses
-                </button>
-              </div>
-            ) : (
-              <div className="rounded-xl border border-purple-200 bg-purple-50/80 p-5 dark:border-fuchsia-500/30 dark:bg-[#1D1836]">
-                <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                  <div>
-                    <p className="font-display text-base font-bold text-slate-900 dark:text-white">
-                      Upgrade Game / Unlock All Updates — {PAYMENT_INFO.formattedAmount} One-Time
-                    </p>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                      Pay once via bank transfer to unlock <strong className="text-slate-900 dark:text-white">+25% shift pay</strong>,{' '}
-                      <strong className="text-slate-900 dark:text-white">+₦5,000/goal bonus</strong>, live rankings, and all 10 AI Creator Academy courses.
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-slate-800 dark:text-slate-200">
-                      <span>Bank: <strong>{PAYMENT_INFO.bankName}</strong></span>
-                      <span className="inline-flex items-center gap-1.5">
-                        Account: <strong>{PAYMENT_INFO.accountNumber}</strong>
-                        <button
-                          type="button"
-                          onClick={handleCopyAccount}
-                          aria-label="Copy OPay account number"
-                          className="inline-flex items-center gap-1 rounded border border-purple-300 bg-white px-2 py-0.5 font-sans text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-[#0F1722] dark:text-slate-200"
-                        >
-                          {copiedAcct ? (
-                            <>
-                              <Check className="h-3 w-3 text-emerald-500" />
-                              Copied
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3 w-3" />
-                              Copy
-                            </>
-                          )}
-                        </button>
-                      </span>
-                      <span>Name: <strong>{PAYMENT_INFO.accountName}</strong></span>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={onOpenPayment}
-                      className="h-10 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 text-xs font-bold text-white hover:from-violet-500 hover:to-fuchsia-400 whitespace-nowrap"
-                    >
-                      {hasPendingPayment ? 'Payment Status' : `I Have Paid ${PAYMENT_INFO.formattedAmount}`}
-                    </button>
-                    <a
-                      href={`https://wa.me/${PAYMENT_INFO.whatsappNumber}?text=${encodeURIComponent(
-                        `Hello, I transferred ${PAYMENT_INFO.formattedAmount} to OPay (${PAYMENT_INFO.accountNumber}) for the Aba Hustle Game Upgrade.`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-600 dark:bg-[#0F1722] dark:text-slate-200 whitespace-nowrap"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      WhatsApp Receipt
-                    </a>
-                  </div>
-                </div>
-              </div>
-            )}
+            <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+              Free practice game · progress is stored in this browser · Academy purchases do not
+              affect game progress.
+            </p>
           </div>
         )}
       </div>

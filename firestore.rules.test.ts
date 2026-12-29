@@ -86,4 +86,18 @@ export const DIRTY_DOZEN_EXPECTATIONS = [
     payload: { uid: 'student1', role: 'admin' },
     expected: 'PERMISSION_DENIED',
   },
+  {
+    id: 13,
+    name: 'Client reading unverified rankings',
+    operation: 'list /abaLeaderboard as any user',
+    payload: null,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 14,
+    name: 'Client writing an unverified competition score',
+    operation: 'create /abaLeaderboard/student1 as student1',
+    payload: { uid: 'student1', goalsScored: 10000 },
+    expected: 'PERMISSION_DENIED',
+  },
 ] as const;

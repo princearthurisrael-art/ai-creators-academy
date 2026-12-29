@@ -58,10 +58,6 @@ service cloud.firestore {
         && (list.size() == 0 || list[0] is string);
     }
 
-    function isNumberInRange(val, minVal, maxVal) {
-      return (val is int || val is float) && val >= minVal && val <= maxVal;
-    }
-
     // -------------------------------------------------------------------------
     // Validation Blueprints
     // -------------------------------------------------------------------------
@@ -155,48 +151,6 @@ service cloud.firestore {
         && data.uid == adminUid
         && data.role == 'admin'
         && data.createdAt is timestamp;
-    }
-
-    function isValidLeaderboardEntry(data, userId) {
-      return data.keys().hasAll([
-          'uid',
-          'playerName',
-          'careerTitle',
-          'cash',
-          'reputation',
-          'goalsScored',
-          'day',
-          'isPublic',
-          'createdAt',
-          'updatedAt'
-        ])
-        && data.keys().hasOnly([
-          'uid',
-          'playerName',
-          'careerTitle',
-          'cash',
-          'reputation',
-          'goalsScored',
-          'day',
-          'isPublic',
-          'createdAt',
-          'updatedAt'
-        ])
-        && isValidId(data.uid)
-        && data.uid == userId
-        && data.playerName is string
-        && data.playerName.size() >= 2
-        && data.playerName.size() <= 30
-        && data.careerTitle is string
-        && data.careerTitle.size() >= 2
-        && data.careerTitle.size() <= 40
-        && isNumberInRange(data.cash, 0, 50000000)
-        && isNumberInRange(data.reputation, 0, 1000)
-        && isNumberInRange(data.goalsScored, 0, 10000)
-        && isNumberInRange(data.day, 1, 3650)
-        && data.isPublic is bool
-        && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
     }
 
     // -------------------------------------------------------------------------
@@ -336,41 +290,10 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------------------
-    // /abaLeaderboard/{userId} — Public Aba City Game Competition (No PII)
+    // Rankings stay disabled until a trusted backend can validate match results.
     // -------------------------------------------------------------------------
     match /abaLeaderboard/{userId} {
-      allow get: if isValidId(userId) && (resource.data.isPublic == true || isOwner(userId) || isAdmin());
-      allow list: if resource.data.isPublic == true || isAdmin();
-
-      allow create: if isVerifiedUser()
-        && isValidId(userId)
-        && isOwner(userId)
-        && isValidLeaderboardEntry(incoming(), userId)
-        && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
-
-      allow update: if isVerifiedUser()
-        && isValidId(userId)
-        && isValidLeaderboardEntry(incoming(), userId)
-        && incoming().uid == existing().uid
-        && incoming().createdAt == existing().createdAt
-        && incoming().updatedAt == request.time
-        && (
-          isOwner(userId)
-          || isAdmin()
-        )
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'playerName',
-          'careerTitle',
-          'cash',
-          'reputation',
-          'goalsScored',
-          'day',
-          'isPublic',
-          'updatedAt'
-        ]);
-
-      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow read, write: if false;
     }
   }
 }

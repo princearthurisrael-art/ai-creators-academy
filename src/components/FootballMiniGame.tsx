@@ -141,9 +141,9 @@ export function FootballMiniGame({
               </p>
               <p className="mt-2 max-w-md text-xs leading-relaxed text-slate-200 sm:text-sm">
                 Take {TOTAL_KICKS} penalty kicks! Earn{' '}
-                <strong className="text-emerald-300">{formatNaira(rewardPerGoal)}</strong> per goal
-                plus a <strong className="text-amber-300">{formatNaira(WIN_BONUS)}</strong> win
-                bonus if you score 3 or more.
+                <strong className="text-emerald-300">{formatNaira(rewardPerGoal)} game points</strong>{' '}
+                per goal plus a <strong className="text-amber-300">{formatNaira(WIN_BONUS)}</strong>{' '}
+                game-point win bonus if you score 3 or more.
               </p>
               <button
                 type="button"
@@ -190,7 +190,7 @@ export function FootballMiniGame({
                     }`}
                   >
                     {lastOutcome === 'goal'
-                      ? `GOAL! +${formatNaira(rewardPerGoal)}`
+                      ? `GOAL! +${formatNaira(rewardPerGoal)} points`
                       : 'SAVED BY KEEPER!'}
                   </p>
                 </div>
@@ -210,7 +210,8 @@ export function FootballMiniGame({
                   </p>
                   <p className="mt-1 font-mono text-sm text-emerald-300 tabular-nums">
                     Scored {goalsSoFar}/{TOTAL_KICKS} penalties · Earned{' '}
-                    {formatNaira(goalsSoFar * rewardPerGoal + (goalsSoFar >= 3 ? WIN_BONUS : 0))}
+                    {formatNaira(goalsSoFar * rewardPerGoal + (goalsSoFar >= 3 ? WIN_BONUS : 0))}{' '}
+                    game points
                   </p>
                   <button
                     type="button"

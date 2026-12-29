@@ -11,6 +11,7 @@
 8. **Bootstrapped Admin Spoof Guard**: `isBootstrappedAdmin()` checks both `request.auth.token.email_verified == true` and `request.auth.token.email == 'princearthurisrael@gmail.com'`.
 9. **Path Variable & Payload Hardening**: Every document ID path variable validates `^[a-zA-Z0-9_\-]+$` and `size() <= 128`. Every string field enforces `.size()` bounds. `completedLessons` is bounded to `<= 200` items with first-element type validation.
 10. **Strict Timestamps**: `createdAt` must equal `request.time` on create and remain immutable; `updatedAt` must equal `request.time` on create and update.
+11. **Unranked Practice Mode**: `/abaLeaderboard/{userId}` denies all client reads and writes until a trusted backend can validate game results.
 
 ## 2. The "Dirty Dozen" Attack Payloads
 1. **Self-Access Grant on Create** (`users/u1`): `{ uid: "u1", hasAccess: true, ... }` -> DENIED.
@@ -25,3 +26,5 @@
 10. **Oversized String / Resource Poisoning** (`senderReference`: 500 chars or `id`: 200 chars) -> DENIED.
 11. **Client Timestamp Forgery** (`createdAt: 2020-01-01T00:00:00Z`) -> DENIED.
 12. **Non-Admin Creating Admin Record** (`create admins/u1` as `u1`) -> DENIED.
+13. **Client Reading Unverified Rankings** (`list /abaLeaderboard` as any user) -> DENIED.
+14. **Client Forging a Competition Score** (`create /abaLeaderboard/u1` as `u1`) -> DENIED.
